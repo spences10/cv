@@ -51,5 +51,5 @@
 		"vitest": "5.1.2",
 		"vitest-browser-svelte": "^3.1.0"
 	},
-	"packageManager": "pnpm@12.26.0"
+	"packageManager": "pnpm@12.28.0"
 }
