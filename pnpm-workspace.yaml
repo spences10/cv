@@ -8,7 +8,7 @@ allowBuilds:
   esbuild: true
 
 overrides:
-  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.2000
   vitest@*: 5.1.2
 
 peerDependencyRules:
