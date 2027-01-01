@@ -1,9 +1,10 @@
 {
 	"extends": "$app/tsconfig",
+	"files": ["svelte-imports.d.ts"],
 	"compilerOptions": {
 		"sourceMap": true,
 		"strict": true
 	},
-	"include": ["src", "e2e", "*"],
+	"include": ["src", "e2e", "*.config.ts"],
 	"exclude": ["src/service-worker"]
 }

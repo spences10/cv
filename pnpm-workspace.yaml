@@ -10,8 +10,3 @@ allowBuilds:
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vitest@*: 5.1.2
-
-peerDependencyRules:
-  allowedVersions:
-    # Vite+ core exposes Vite 8 APIs under Vite+'s package version.
-    vite: 8.4.5000
