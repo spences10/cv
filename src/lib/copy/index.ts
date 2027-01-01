@@ -1,4 +1,3 @@
-// @ts-nocheck
 export { default as Basics } from './basics.md';
 export { default as EarlyWebDevExp } from './early-webdev-exp.md';
 export { default as Education } from './education.md';
