@@ -140,7 +140,7 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 				role_id: {
 					type: 'string',
 					description:
-						'Optional role identifier: "consulting", "cloud-lobsters", or "xtendops".',
+						'Optional role identifier: "accordion", "consulting", "cloud-lobsters", or "xtendops".',
 				},
 			},
 		},

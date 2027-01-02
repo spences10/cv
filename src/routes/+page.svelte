@@ -19,7 +19,7 @@
 	} from '#lib/data/cv.js';
 	import { create_page_schema, create_seo_config } from '#lib/seo.js';
 
-	const title = `Scott Spence CV — Product Engineer & AI Engineering Lead`;
+	const title = `Scott Spence CV — Director, AI Product Engineer`;
 	const seo_config = create_seo_config({
 		title,
 		description: site_description,

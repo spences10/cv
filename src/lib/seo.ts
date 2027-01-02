@@ -56,10 +56,11 @@ export const person_schema = {
 	sameAs: same_as,
 	description: site_description,
 	email: 'cv@scottspence.com',
-	jobTitle: 'Product Engineer',
+	jobTitle: 'Director, AI Product Engineer',
 	worksFor: {
 		'@type': 'Organization',
-		name: 'OES Technology Ltd',
+		name: 'Accordion',
+		url: 'https://www.accordion.com',
 	},
 	alumniOf: {
 		'@type': 'EducationalOrganization',

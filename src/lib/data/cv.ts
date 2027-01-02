@@ -36,7 +36,7 @@ export interface TestimonialItem {
 
 export const profile = {
 	name: 'Scott Spence',
-	label: 'Product Engineer | AI Engineering Lead | Svelte Ambassador',
+	label: 'Director, AI Product Engineer | Svelte Ambassador',
 	headline:
 		'UK-based product engineer building production AI systems, coding-agent infrastructure, MCP tools, and SvelteKit products.',
 	description: site_description,
@@ -61,6 +61,34 @@ export const profile = {
 } as const;
 
 export const roles: Role[] = [
+	{
+		id: 'accordion',
+		position: 'Director, AI Product Engineer',
+		company: 'Accordion',
+		start_date: '2027-01-04',
+		end_date: null,
+		summary: [
+			'Building applied AI products, proof-of-concepts, and reusable accelerators within Accordion’s Data, Analytics & AI practice (London / UK & Europe), partnering with private equity sponsors and portfolio company CFOs to turn finance, reporting, and operational workflows into scalable, observable production systems.',
+		],
+		highlights: [
+			'Designing and building hands-on AI prototypes, demos, and production workflows across cloud and LLM platforms (Anthropic Claude, AWS Bedrock, Azure OpenAI) with evaluation, observability, identity, and auditability built in.',
+			'Collaborating across distributed engineering, data, and advisory teams (UK, US, and Hyderabad) to take applied AI from experimentation to measurable commercial delivery.',
+			'Contributing reusable AI frameworks, tooling, and engineering standards across the practice.',
+		],
+		metrics: [],
+		tags: [
+			'Applied AI',
+			'AI Products',
+			'Private Equity',
+			'Anthropic Claude',
+			'AWS Bedrock',
+			'Azure OpenAI',
+			'Evals',
+			'Observability',
+			'Architecture',
+			'Leadership',
+		],
+	},
 	{
 		id: 'consulting',
 		position: 'AI & Svelte Consultant',

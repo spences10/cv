@@ -20,7 +20,7 @@ test('canonical machine-readable endpoints stay in sync with CV data', async ({
 	const md = await md_res.text();
 	const llms = await llms_res.text();
 
-	expect(json.roles).toHaveLength(3);
+	expect(json.roles).toHaveLength(4);
 	expect(json.case_studies).toHaveLength(3);
 	expect(md).toContain('Svarness');
 	expect(md).toContain('wiki0');

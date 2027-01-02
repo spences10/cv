@@ -26,7 +26,7 @@ describe('canonical CV search & serializers', () => {
 		const json = render_cv_json();
 		const md = render_cv_markdown();
 
-		expect(json.roles).toHaveLength(3);
+		expect(json.roles).toHaveLength(4);
 		expect(json.case_studies).toHaveLength(3);
 		expect(md).toContain('# Scott Spence');
 		expect(md).toContain('Svarness');
