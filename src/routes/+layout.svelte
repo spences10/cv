@@ -109,12 +109,12 @@
 	class="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-md print:hidden"
 >
 	<div
-		class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
+		class="mx-auto flex max-w-3xl flex-col gap-2 px-4 py-2.5 sm:h-14 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-0 lg:px-8"
 	>
 		<nav
 			bind:this={nav_el}
 			aria-label="Primary navigation"
-			class="relative isolate flex items-center gap-1"
+			class="relative isolate flex items-center gap-1 overflow-x-auto"
 		>
 			{#if nav_pill.ready}
 				<span
@@ -128,7 +128,7 @@
 				<a
 					href={item.href}
 					aria-current={is_active(item.href) ? 'page' : undefined}
-					class="relative z-10 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:text-sm {is_active(
+					class="relative z-10 shrink-0 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:text-sm {is_active(
 						item.href,
 					)
 						? 'text-accent-foreground'
@@ -139,18 +139,23 @@
 			{/each}
 		</nav>
 
-		<div class="flex items-center gap-2">
+		<div
+			class="flex items-center justify-between gap-2 sm:justify-end"
+		>
 			{#if show_cv_header}
-				<CvSectionSelect />
-				<Button
-					variant="outline"
-					size="sm"
-					onclick={print_page}
-					class="h-8"
-				>
-					<Download class="size-3.5" />
-					<span class="hidden sm:inline">Download</span>
-				</Button>
+				<div class="flex items-center gap-2">
+					<CvSectionSelect />
+					<Button
+						variant="outline"
+						size="sm"
+						onclick={print_page}
+						aria-label="Download PDF"
+						class="h-8"
+					>
+						<Download class="size-3.5" />
+						<span class="hidden sm:inline">Download</span>
+					</Button>
+				</div>
 			{/if}
 			<ThemeSelect />
 		</div>

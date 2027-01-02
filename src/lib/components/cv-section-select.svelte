@@ -35,7 +35,7 @@
 		<Select.Trigger
 			aria-label="Choose CV section"
 			data-cv-section
-			class="min-w-[8.25rem]"
+			class="whitespace-nowrap"
 		>
 			<span class="inline-flex items-center gap-1.5">
 				<Briefcase class="size-3.5 text-primary" />

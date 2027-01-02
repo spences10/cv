@@ -220,3 +220,30 @@ test('CV section selector switches between current, early web, and analyst histo
 	await expect(page).toHaveURL('/non-webdev-exp');
 	await expect(page.getByText('VBA Developer').first()).toBeVisible();
 });
+
+test('mobile header stays single-line per nav item without overflowing or overlapping heading', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+
+	const metrics = await page.evaluate(() => {
+		const header = document.querySelector('header')!;
+		const h1 = document.querySelector('h1')!;
+		const links = [...document.querySelectorAll('header nav a')];
+		return {
+			overflow_x:
+				document.documentElement.scrollWidth >
+				document.documentElement.clientWidth,
+			header_bottom: header.getBoundingClientRect().bottom,
+			h1_top: h1.getBoundingClientRect().top,
+			max_link_height: Math.max(
+				...links.map((el) => el.getBoundingClientRect().height),
+			),
+		};
+	});
+
+	expect(metrics.overflow_x).toBe(false);
+	expect(metrics.max_link_height).toBeLessThan(40);
+	expect(metrics.header_bottom).toBeLessThanOrEqual(metrics.h1_top);
+});

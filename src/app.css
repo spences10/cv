@@ -178,7 +178,14 @@
 	html {
 		@apply bg-background font-sans text-foreground antialiased;
 		scroll-behavior: smooth;
+		scroll-padding-top: 6rem;
 		word-break: break-word;
+	}
+
+	@media (min-width: 640px) {
+		html {
+			scroll-padding-top: 4.5rem;
+		}
 	}
 
 	body {

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { browser } from '$app/env';
 	import Palette from '@lucide/svelte/icons/palette';
+	import { onMount } from 'svelte';
 	import * as Select from '#lib/components/ui/select/index.js';
 	import {
 		default_theme,
@@ -14,6 +15,13 @@
 			? document.documentElement.dataset.theme || default_theme
 			: default_theme,
 	);
+
+	onMount(() => {
+		const dom_theme = document.documentElement.dataset.theme;
+		if (dom_theme && themes.includes(dom_theme)) {
+			current_theme = dom_theme;
+		}
+	});
 
 	const active_label = $derived(
 		theme_list.find((t) => t.id === current_theme)?.label ?? 'Theme',
@@ -42,7 +50,7 @@
 		<Select.Trigger
 			aria-label="Choose theme"
 			data-choose-theme
-			class="min-w-[6.75rem]"
+			class="whitespace-nowrap"
 		>
 			<span class="inline-flex items-center gap-1.5">
 				<Palette class="size-3.5 text-primary" />
