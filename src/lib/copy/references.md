@@ -22,4 +22,4 @@
 
 </article>
 
-<span class="divider before:bg-primary after:bg-primary mb-10 print:mb-0"></span>
+<hr class="my-8 border-border print:my-4" />

@@ -54,24 +54,25 @@
 	};
 </script>
 
-<div
-	class="mb-2 flex flex-col justify-between md:flex-row md:items-end print:mb-0 print:flex-row"
->
-	<h2
-		class="text-4xl font-bold tracking-wide text-primary print:text-2xl print:text-black"
+<div class="mb-5 print:mb-2">
+	<div
+		class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline print:flex-row"
 	>
-		{position}
-	</h2>
-	<span
-		class="text-accent-focus text-2xl font-bold md:shrink-0 md:whitespace-nowrap print:text-xl print:text-black"
-	>
-		{company}
-	</span>
-</div>
+		<h2
+			class="text-2xl font-bold tracking-tight text-foreground sm:text-3xl print:text-xl print:text-black"
+		>
+			{position}
+		</h2>
+		<span
+			class="text-lg font-semibold text-primary sm:shrink-0 sm:whitespace-nowrap print:text-base print:text-black"
+		>
+			{company}
+		</span>
+	</div>
 
-<span
-	class="font-bold text-accent print:text-xs print:font-medium print:text-black"
->
-	{formatDates(startDate, endDate === null ? '' : endDate)}
-</span>
-<div class="mb-8 print:mb-2"></div>
+	<p
+		class="mt-1 font-mono text-xs font-medium text-muted-foreground print:text-black"
+	>
+		{formatDates(startDate, endDate === null ? '' : endDate)}
+	</p>
+</div>

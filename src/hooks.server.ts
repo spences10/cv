@@ -1,16 +1,23 @@
 import type { Handle } from '@sveltejs/kit/hooks';
-import { themes } from '#lib/themes/index.js';
+import {
+	default_theme,
+	is_dark_theme,
+	themes,
+} from '#lib/themes/index.js';
 
 export const handle: Handle = async ({ event, resolve }) => {
-	const theme = event.cookies.get('theme');
-
-	if (!theme || !themes.includes(theme)) {
-		return await resolve(event);
-	}
+	const cookie_theme = event.cookies.get('theme');
+	const theme =
+		cookie_theme && themes.includes(cookie_theme)
+			? cookie_theme
+			: default_theme;
+	const dark_class = is_dark_theme(theme) ? ' class="dark"' : '';
 
 	return await resolve(event, {
-		transformPageChunk: ({ html }) => {
-			return html.replace('data-theme=""', `data-theme="${theme}"`);
-		},
+		transformPageChunk: ({ html }) =>
+			html.replace(
+				'data-theme=""',
+				`data-theme="${theme}"${dark_class}`,
+			),
 	});
 };
