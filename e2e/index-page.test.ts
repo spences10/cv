@@ -6,7 +6,7 @@ const opening_summary = `UK-based product engineer building production AI system
 const route_cases = [
 	{
 		path: `/`,
-		title: `Scott Spence CV — Product Engineer & AI Engineering Lead`,
+		title: `Scott Spence CV — Director, AI Product Engineer`,
 		description: site_description,
 		canonical: `https://mecv.xyz/`,
 		page_type: `ProfilePage`,
@@ -89,7 +89,7 @@ for (const route_case of route_cases) {
 			'@id': 'https://mecv.xyz/#person',
 			name: 'Scott Spence',
 			url: 'https://mecv.xyz/',
-			jobTitle: 'Product Engineer',
+			jobTitle: 'Director, AI Product Engineer',
 			sameAs: [
 				'https://scottspence.com',
 				'https://github.com/spences10',
