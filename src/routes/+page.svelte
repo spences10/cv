@@ -11,11 +11,11 @@
 	import { Separator } from '#lib/components/ui/separator/index.js';
 	import { site_description, site_url } from '#lib/config.js';
 	import {
+		earlier_experience,
 		interests,
 		profile,
 		projects,
 		roles,
-		skill_groups,
 		testimonials,
 	} from '#lib/data/cv.js';
 	import { create_page_schema, create_seo_config } from '#lib/seo.js';
@@ -85,38 +85,7 @@
 	</p>
 </article>
 
-<section
-	id="skills"
-	aria-labelledby="skills-heading"
-	class="mb-8 scroll-mt-20 rounded-xl border border-border bg-card/60 p-4 print:mb-3 print:break-inside-avoid print:rounded-none print:border-x-0 print:border-y print:bg-transparent print:px-0 print:py-2"
->
-	<h2
-		id="skills-heading"
-		class="mb-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase print:mb-1.5 print:text-[8.5pt] print:text-black"
-	>
-		Core Skills
-	</h2>
-	<div
-		class="grid gap-4 sm:grid-cols-3 print:grid-cols-3 print:gap-3"
-	>
-		{#each skill_groups as group (group.category)}
-			<div>
-				<h3
-					class="mb-1.5 text-xs font-semibold text-primary print:mb-0.5 print:text-[8.5pt] print:text-black"
-				>
-					{group.category}
-				</h3>
-				<ul
-					class="space-y-1 text-xs leading-5 text-foreground/90 print:space-y-0 print:text-[8.25pt] print:leading-[1.35] print:text-black"
-				>
-					{#each group.skills as skill (skill)}
-						<li>{skill}</li>
-					{/each}
-				</ul>
-			</div>
-		{/each}
-	</div>
-</section>
+<Separator class="my-8 print:my-2.5" />
 
 <section
 	aria-labelledby="experience-heading"
@@ -188,26 +157,45 @@
 		{/if}
 	{/each}
 
-	<p
-		class="pt-1 text-sm text-muted-foreground print:pt-0 print:text-[8.5pt] print:text-[#374151]"
-	>
-		<strong class="font-semibold text-foreground print:text-black">
+	<!-- Screen: clear clickable cards for earlier career pages -->
+	<div class="grid gap-3 pt-2 sm:grid-cols-2 print:hidden">
+		{#each earlier_experience as past (past.id)}
+			<a
+				href={past.path}
+				class="group flex flex-col justify-between gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/60"
+			>
+				<div class="space-y-1">
+					<div class="flex items-center justify-between gap-2">
+						<span
+							class="text-sm font-semibold text-foreground group-hover:text-primary"
+						>
+							{past.title}
+						</span>
+						<ArrowRight
+							class="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+						/>
+					</div>
+					<p class="font-mono text-xs text-muted-foreground">
+						{past.period}
+					</p>
+					<p class="text-xs leading-5 text-muted-foreground">
+						{past.summary}
+					</p>
+				</div>
+			</a>
+		{/each}
+	</div>
+
+	<!-- Print: compact 1-line summary to stay cleanly on 2 A4 pages -->
+	<p class="hidden text-[8.5pt] text-[#374151] print:block">
+		<strong class="font-semibold text-black">
 			Earlier roles (2005–2023):
 		</strong>
 		Developer Relations at Storyblok, Developer Advocate at GraphCMS
-		(Hygraph), Web Developer at Karmarama &amp; Zaizi (<a
-			href="/early-webdev-exp"
-			class="text-primary underline underline-offset-4 print:text-black"
-		>
-			early web roles
-		</a>), and 12 years as a
-		<a
-			href="/non-webdev-exp"
-			class="text-primary underline underline-offset-4 print:text-black"
-		>
-			senior Analyst Developer
-		</a>
-		building automation in financial services.
+		(Hygraph), Web Developer at Karmarama &amp; Zaizi
+		(mecv.xyz/early-webdev-exp), and 12 years as a senior Analyst
+		Developer building automation in financial services
+		(mecv.xyz/non-webdev-exp).
 	</p>
 </section>
 

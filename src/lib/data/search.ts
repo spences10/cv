@@ -1,17 +1,17 @@
 import { site_url } from '#lib/config.js';
 import { case_studies } from './case-studies.js';
 import {
+	earlier_experience,
 	interests,
 	profile,
 	projects,
 	roles,
-	skill_groups,
 	testimonials,
 } from './cv.js';
 
 export interface SearchDocument {
 	id: string;
-	kind: 'role' | 'project' | 'case-study' | 'testimonial' | 'skill';
+	kind: 'role' | 'project' | 'case-study' | 'testimonial';
 	title: string;
 	source: string;
 	url: string;
@@ -153,6 +153,19 @@ function build_corpus(): SearchDocument[] {
 		});
 	}
 
+	for (const past of earlier_experience) {
+		docs.push({
+			id: `role:${past.id}`,
+			kind: 'role',
+			title: `${past.title} (${past.period})`,
+			source: 'Earlier Experience',
+			url: `${site_url}${past.path}`,
+			excerpt: past.summary,
+			tags: [...past.tags],
+			body: past.summary,
+		});
+	}
+
 	for (const project of projects) {
 		docs.push({
 			id: `project:${project.id}`,
@@ -189,19 +202,6 @@ function build_corpus(): SearchDocument[] {
 			excerpt: t.paragraphs[0],
 			tags: ['reference', 'testimonial', 'manager'],
 			body: t.paragraphs.join(' '),
-		});
-	}
-
-	for (const group of skill_groups) {
-		docs.push({
-			id: `skill:${group.category.toLowerCase().replace(/\W+/g, '-')}`,
-			kind: 'skill',
-			title: group.category,
-			source: 'Core Skills',
-			url: `${site_url}/#skills`,
-			excerpt: group.skills.join(' · '),
-			tags: group.skills,
-			body: group.skills.join(' '),
 		});
 	}
 
@@ -326,6 +326,11 @@ export function render_cv_markdown(): string {
 				...role.highlights.map((h) => `- ${h}`),
 			].join('\n\n'),
 		),
+		'## Earlier Experience',
+		...earlier_experience.map(
+			(past) =>
+				`- **[${past.title} (${past.period})](${site_url}${past.path})**: ${past.summary}`,
+		),
 		'## Projects',
 		...projects.map(
 			(project) =>
@@ -335,11 +340,6 @@ export function render_cv_markdown(): string {
 		...case_studies.map(
 			(study) =>
 				`- **[${study.title}](${site_url}/work/${study.slug})** (${study.context}): ${study.subtitle}`,
-		),
-		'## Core Skills',
-		...skill_groups.map(
-			(group) =>
-				`### ${group.category}\n\n${group.skills.map((s) => `- ${s}`).join('\n')}`,
 		),
 		'## Testimonials',
 		...testimonials.map(
@@ -363,8 +363,11 @@ export function render_cv_json() {
 				? `${site_url}/work/${role.case_study_slug}`
 				: undefined,
 		})),
+		earlier_experience: earlier_experience.map((past) => ({
+			...past,
+			url: `${site_url}${past.path}`,
+		})),
 		projects,
-		skill_groups,
 		case_studies: case_studies.map(
 			({
 				slug,

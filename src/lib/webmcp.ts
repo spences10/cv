@@ -4,10 +4,10 @@ import {
 	get_case_study,
 } from '#lib/data/case-studies.js';
 import {
+	earlier_experience,
 	profile,
 	projects,
 	roles,
-	skill_groups,
 	testimonials,
 } from '#lib/data/cv.js';
 import { search_cv } from '#lib/data/search.js';
@@ -132,7 +132,7 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 		name: 'get_experience',
 		title: 'Get Employment History',
 		description:
-			'Retrieve Scott Spence’s structured employment history, outcomes, and skill groups. Optionally filter by company or role id.',
+			'Retrieve Scott Spence’s structured employment history, outcomes, and earlier career summaries. Optionally filter by company or role id.',
 		annotations: { readOnlyHint: true },
 		inputSchema: {
 			type: 'object',
@@ -140,7 +140,7 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 				role_id: {
 					type: 'string',
 					description:
-						'Optional role identifier: "cloud-lobsters", "xtendops", or "consulting".',
+						'Optional role identifier: "consulting", "cloud-lobsters", or "xtendops".',
 				},
 			},
 		},
@@ -163,7 +163,7 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 					location: profile.location,
 				},
 				roles: filtered,
-				skill_groups,
+				earlier_experience,
 			};
 		},
 	},

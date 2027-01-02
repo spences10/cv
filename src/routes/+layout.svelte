@@ -9,7 +9,11 @@
 	import Download from '@lucide/svelte/icons/download';
 	import * as Fathom from 'fathom-client';
 	import { onMount } from 'svelte';
-	import { Basics, ThemeSelect } from '#lib/components/index.js';
+	import {
+		Basics,
+		CvSectionSelect,
+		ThemeSelect,
+	} from '#lib/components/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Separator } from '#lib/components/ui/separator/index.js';
 	import { profile } from '#lib/data/cv.js';
@@ -50,7 +54,13 @@
 	);
 
 	function is_active(href: string) {
-		if (href === '/') return page.url.pathname === '/';
+		if (href === '/') {
+			return (
+				page.url.pathname === '/' ||
+				page.url.pathname === '/early-webdev-exp' ||
+				page.url.pathname === '/non-webdev-exp'
+			);
+		}
 		return (
 			page.url.pathname === href ||
 			page.url.pathname.startsWith(`${href}/`)
@@ -131,6 +141,7 @@
 
 		<div class="flex items-center gap-2">
 			{#if show_cv_header}
+				<CvSectionSelect />
 				<Button
 					variant="outline"
 					size="sm"
@@ -147,7 +158,7 @@
 </header>
 
 <main
-	class="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-6 lg:px-8 print:px-0 print:py-0"
+	class="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-6 lg:px-8 print:max-w-none print:px-0 print:py-0"
 >
 	{#if show_cv_header}
 		<Basics

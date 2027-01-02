@@ -19,9 +19,9 @@ export const GET = () => {
 
 ## Canonical CV Formats
 
-- [Full CV (HTML)](${site_url}/): printable CV with roles, projects, skills, and testimonials
+- [Full CV (HTML)](${site_url}/): printable CV with roles, projects, and references
 - [Full CV (Markdown)](${site_url}/cv.md): complete canonical CV in Markdown with section links
-- [Full CV (JSON)](${site_url}/cv.json): structured profile, roles, projects, case studies, skills, and testimonials
+- [Full CV (JSON)](${site_url}/cv.json): structured profile, roles, earlier career, projects, case studies, and testimonials
 - [Agent & WebMCP Inspector](${site_url}/agent): client-side WebMCP tool definitions and live query playground
 
 ## Engineering Deep Dives

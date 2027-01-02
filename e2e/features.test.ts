@@ -203,3 +203,18 @@ test('theme selector switches theme and dark class for syntax highlighting', asy
 	expect(print_colors.color).toBe('rgb(17, 17, 17)');
 	expect(print_colors.p_color).toBe('rgb(17, 17, 17)');
 });
+
+test('CV section selector switches between current, early web, and analyst history', async ({
+	page,
+}) => {
+	await page.goto('/');
+	await page.locator('[data-cv-section]').click();
+	await page.getByRole('option', { name: 'Early Web Dev' }).click();
+	await expect(page).toHaveURL('/early-webdev-exp');
+	await expect(page.getByText('Storyblok').first()).toBeVisible();
+
+	await page.locator('[data-cv-section]').click();
+	await page.getByRole('option', { name: 'Analyst Career' }).click();
+	await expect(page).toHaveURL('/non-webdev-exp');
+	await expect(page.getByText('VBA Developer').first()).toBeVisible();
+});

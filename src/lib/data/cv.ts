@@ -34,11 +34,6 @@ export interface TestimonialItem {
 	paragraphs: string[];
 }
 
-export interface SkillGroup {
-	category: string;
-	skills: string[];
-}
-
 export const profile = {
 	name: 'Scott Spence',
 	label: 'Product Engineer | AI Engineering Lead | Svelte Ambassador',
@@ -66,6 +61,38 @@ export const profile = {
 } as const;
 
 export const roles: Role[] = [
+	{
+		id: 'consulting',
+		position: 'AI & Svelte Consultant',
+		company: 'OES Technology Ltd',
+		start_date: '2021-04-26',
+		end_date: null,
+		summary: [
+			'Independent consultancy delivering prototype-to-production SvelteKit/TypeScript products and helping engineering teams adopt coding agents with deterministic guardrails and verification.',
+		],
+		highlights: [
+			'Authored 21 open-source MCP servers and developer tools since Jan 2025 (1,400+ GitHub stars, 260+ forks, 11k+ monthly npm downloads) plus a composable coding-agent stack (Svarness, wiki0, omnirecall, nopeek, MCPick).',
+			'Recognised Svelte Ambassador, co-founder/organiser of Svelte Society London (monthly events since Nov 2021), and international conference speaker on agent harnesses, collaborative teams, and persistent knowledge.',
+			'Technical author at scottspence.com with 2.1M+ page views and 791K+ unique visitors across 240+ practical SvelteKit, TypeScript, and AI engineering articles.',
+		],
+		metrics: [
+			'21 MCP tools · 1,400+ stars',
+			'2.1M+ blog page views',
+			'Svelte Ambassador',
+		],
+		tags: [
+			'SvelteKit',
+			'TypeScript',
+			'AI Engineering',
+			'Coding Agents',
+			'MCP',
+			'WebMCP',
+			'Technical Writing',
+			'Speaking',
+			'Consulting',
+		],
+		case_study_slug: 'composable-coding-agent-ecosystem',
+	},
 	{
 		id: 'cloud-lobsters',
 		position: 'Product Engineer',
@@ -139,39 +166,42 @@ export const roles: Role[] = [
 		],
 		case_study_slug: 'production-ai-agent-runtime',
 	},
-	{
-		id: 'consulting',
-		position: 'AI & Svelte Consultant',
-		company: 'OES Technology Ltd',
-		start_date: '2021-04-26',
-		end_date: null,
-		summary: [
-			'Independent consultancy delivering prototype-to-production SvelteKit/TypeScript products and helping engineering teams adopt coding agents with deterministic guardrails and verification.',
-		],
-		highlights: [
-			'Authored 21 open-source MCP servers and developer tools since Jan 2025 (1,400+ GitHub stars, 260+ forks, 11k+ monthly npm downloads) plus a composable coding-agent stack (Svarness, wiki0, omnirecall, nopeek, MCPick).',
-			'Recognised Svelte Ambassador, co-founder/organiser of Svelte Society London (monthly events since Nov 2021), and international conference speaker on agent harnesses, collaborative teams, and persistent knowledge.',
-			'Technical author at scottspence.com with 2.1M+ page views and 791K+ unique visitors across 240+ practical SvelteKit, TypeScript, and AI engineering articles.',
-		],
-		metrics: [
-			'21 MCP tools · 1,400+ stars',
-			'2.1M+ blog page views',
-			'Svelte Ambassador',
-		],
-		tags: [
-			'SvelteKit',
-			'TypeScript',
-			'AI Engineering',
-			'Coding Agents',
-			'MCP',
-			'WebMCP',
-			'Technical Writing',
-			'Speaking',
-			'Consulting',
-		],
-		case_study_slug: 'composable-coding-agent-ecosystem',
-	},
 ];
+
+export const earlier_experience = [
+	{
+		id: 'early-webdev-exp',
+		title: 'Early Web Development & DevRel',
+		period: '2018 – 2023',
+		path: '/early-webdev-exp',
+		summary:
+			'Developer Relations Engineer at Storyblok, Developer Advocate at GraphCMS (now Hygraph), and Web Developer at Karmarama and Zaizi.',
+		tags: [
+			'Storyblok',
+			'GraphCMS',
+			'Hygraph',
+			'Karmarama',
+			'Zaizi',
+			'Developer Relations',
+			'DevRel',
+		],
+	},
+	{
+		id: 'non-webdev-exp',
+		title: 'Senior Analyst Developer (Financial Services)',
+		period: '2005 – 2018',
+		path: '/non-webdev-exp',
+		summary:
+			'12+ years building enterprise Microsoft Office and VBA automation systems for major financial organisations.',
+		tags: [
+			'Financial Services',
+			'Analyst Developer',
+			'Automation',
+			'VBA',
+			'Microsoft Office',
+		],
+	},
+] as const;
 
 export const projects: Project[] = [
 	{
@@ -294,36 +324,6 @@ export const projects: Project[] = [
 		summary:
 			'SvelteKit SEO and Schema.org metadata component used by Ashley Furniture and production SvelteKit sites.',
 		tags: ['SvelteKit', 'SEO', 'Schema.org'],
-	},
-];
-
-export const skill_groups: SkillGroup[] = [
-	{
-		category: 'AI & Agent Infrastructure',
-		skills: [
-			'Claude API, Agent SDK & Bedrock',
-			'Multi-agent harnesses & evals',
-			'MCP, WebMCP & SQLite FTS5',
-			'Langfuse, OpenTelemetry & CI guardrails',
-		],
-	},
-	{
-		category: 'Product Engineering',
-		skills: [
-			'Svelte 5, SvelteKit & TypeScript',
-			'shadcn-svelte & Tailwind CSS',
-			'Node.js, Vite+ & pnpm monorepos',
-			'Vitest Browser Mode & Playwright',
-		],
-	},
-	{
-		category: 'Cloud & Delivery',
-		skills: [
-			'AWS (ECS, RDS, S3, SES, IAM)',
-			'Azure (Container Apps, Private Net)',
-			'PostgreSQL, SQLite & Terraform',
-			'Security middleware & GDPR retention',
-		],
 	},
 ];
 
