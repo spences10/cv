@@ -205,11 +205,15 @@
 @layer components {
 	.all-prose {
 		@apply prose max-w-none text-foreground print:prose-sm print:text-black prose-headings:scroll-mt-20 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:text-2xl prose-h3:text-lg prose-p:leading-7 prose-p:text-foreground/90 prose-a:font-medium prose-a:text-primary prose-a:underline prose-a:decoration-primary/40 prose-a:underline-offset-4 prose-a:transition-colors hover:prose-a:decoration-primary prose-blockquote:border-l-primary/50 prose-blockquote:text-foreground/85 prose-strong:font-semibold prose-strong:text-foreground prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.875em] prose-code:font-normal prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-li:text-foreground/90 prose-hr:border-border;
+		--tw-prose-pre-bg: var(--twp-background);
+		--tw-prose-pre-code: var(--twp-identifier);
 	}
 
 	.all-prose pre.twinkleplop,
 	pre.twinkleplop {
 		@apply my-4 overflow-x-auto rounded-lg border border-border p-4 font-mono text-[0.8125rem] leading-6;
+		background-color: var(--twp-background);
+		color: var(--twp-identifier);
 	}
 
 	.all-prose pre.twinkleplop code,

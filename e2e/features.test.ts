@@ -45,7 +45,22 @@ test('engineering deep dives render architecture diagrams and highlighted code',
 		'/work/deterministic-guardrails-and-retrieval',
 	);
 	await expect(page.locator('svg[role="img"]')).toBeVisible();
-	await expect(page.locator('pre.twinkleplop').first()).toBeVisible();
+	const code_block = page.locator('pre.twinkleplop').first();
+	await expect(code_block).toBeVisible();
+
+	// Light mode uses Light Owl background (#FBFBFB)
+	const light_bg = await code_block.evaluate(
+		(el) => getComputedStyle(el).backgroundColor,
+	);
+	expect(light_bg).toBe('rgb(251, 251, 251)');
+
+	// Switching to a dark theme switches Twinkleplop to Night Owl (#011627)
+	await page.locator('[data-choose-theme]').click();
+	await page.getByRole('option', { name: 'Dracula' }).click();
+	const dark_bg = await code_block.evaluate(
+		(el) => getComputedStyle(el).backgroundColor,
+	);
+	expect(dark_bg).toBe('rgb(1, 22, 39)');
 });
 
 test('session replay displays failure diagnosis, diff repair, and verified commits', async ({
