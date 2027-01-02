@@ -1,54 +1,311 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@twinkleplop/theme-night-owl';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--font-sans:
+		'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono:
+		'Victor Mono Variable', ui-monospace, 'SFMono-Regular', Menlo,
+		monospace;
+}
+
+:root,
+[data-theme='light'] {
+	--radius: 0.625rem;
+	--background: #fafafa;
+	--foreground: #14171f;
+	--card: #ffffff;
+	--card-foreground: #14171f;
+	--popover: #ffffff;
+	--popover-foreground: #14171f;
+	--primary: #4338ca;
+	--primary-foreground: #ffffff;
+	--secondary: #f1f3f7;
+	--secondary-foreground: #1e2330;
+	--muted: #f1f3f7;
+	--muted-foreground: #586073;
+	--accent: #eef2ff;
+	--accent-foreground: #312e81;
+	--destructive: #dc2626;
+	--destructive-foreground: #ffffff;
+	--border: #e2e5ec;
+	--input: #d5dae4;
+	--ring: #4338ca;
+}
+
+[data-theme='corporate'] {
+	--background: #ffffff;
+	--foreground: #0f172a;
+	--card: #f8fafc;
+	--card-foreground: #0f172a;
+	--popover: #ffffff;
+	--popover-foreground: #0f172a;
+	--primary: #1d4ed8;
+	--primary-foreground: #ffffff;
+	--secondary: #f1f5f9;
+	--secondary-foreground: #0f172a;
+	--muted: #f1f5f9;
+	--muted-foreground: #475569;
+	--accent: #eff6ff;
+	--accent-foreground: #1e3a8a;
+	--destructive: #dc2626;
+	--destructive-foreground: #ffffff;
+	--border: #cbd5e1;
+	--input: #cbd5e1;
+	--ring: #1d4ed8;
+}
+
+[data-theme='dark'] {
+	--background: #0d1117;
+	--foreground: #e6edf3;
+	--card: #151b23;
+	--card-foreground: #e6edf3;
+	--popover: #151b23;
+	--popover-foreground: #e6edf3;
+	--primary: #818cf8;
+	--primary-foreground: #0d1117;
+	--secondary: #1e2631;
+	--secondary-foreground: #e6edf3;
+	--muted: #1b222c;
+	--muted-foreground: #9aa4b2;
+	--accent: #22293a;
+	--accent-foreground: #c7d2fe;
+	--destructive: #f87171;
+	--destructive-foreground: #0d1117;
+	--border: #2a3340;
+	--input: #2a3340;
+	--ring: #818cf8;
+}
+
+[data-theme='night'] {
+	--background: #0b1120;
+	--foreground: #e2e8f0;
+	--card: #111b31;
+	--card-foreground: #e2e8f0;
+	--popover: #111b31;
+	--popover-foreground: #e2e8f0;
+	--primary: #38bdf8;
+	--primary-foreground: #082f49;
+	--secondary: #172540;
+	--secondary-foreground: #e2e8f0;
+	--muted: #162238;
+	--muted-foreground: #94a3b8;
+	--accent: #1b2e4b;
+	--accent-foreground: #7dd3fc;
+	--destructive: #fb7185;
+	--destructive-foreground: #0b1120;
+	--border: #233454;
+	--input: #233454;
+	--ring: #38bdf8;
+}
+
+[data-theme='dracula'] {
+	--background: #282a36;
+	--foreground: #f8f8f2;
+	--card: #303341;
+	--card-foreground: #f8f8f2;
+	--popover: #303341;
+	--popover-foreground: #f8f8f2;
+	--primary: #bd93f9;
+	--primary-foreground: #1e1f29;
+	--secondary: #3a3d4e;
+	--secondary-foreground: #f8f8f2;
+	--muted: #343746;
+	--muted-foreground: #a8b2d1;
+	--accent: #44475a;
+	--accent-foreground: #ff79c6;
+	--destructive: #ff5555;
+	--destructive-foreground: #1e1f29;
+	--border: #44475a;
+	--input: #44475a;
+	--ring: #bd93f9;
+}
+
+[data-theme='forest'] {
+	--background: #101714;
+	--foreground: #e7f0ea;
+	--card: #17221d;
+	--card-foreground: #e7f0ea;
+	--popover: #17221d;
+	--popover-foreground: #e7f0ea;
+	--primary: #34d399;
+	--primary-foreground: #06281c;
+	--secondary: #1e2d26;
+	--secondary-foreground: #e7f0ea;
+	--muted: #1b2822;
+	--muted-foreground: #95aba0;
+	--accent: #21362c;
+	--accent-foreground: #6ee7b7;
+	--destructive: #f87171;
+	--destructive-foreground: #101714;
+	--border: #283c32;
+	--input: #283c32;
+	--ring: #34d399;
+}
 
 @layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+
 	html {
+		@apply bg-background font-sans text-foreground antialiased;
 		scroll-behavior: smooth;
 		word-break: break-word;
 	}
 
+	body {
+		line-height: 1.65;
+		text-rendering: optimizeLegibility;
+	}
+
+	button:not(:disabled) {
+		cursor: pointer;
+	}
+
 	::selection {
-		color: var(--color-primary-content);
-		background: var(--color-primary);
+		background: var(--primary);
+		color: var(--primary-foreground);
 	}
 
-	/* Scrollbar styles using modern syntax */
-	* {
-		scrollbar-width: thin;
-		scrollbar-color: var(--color-secondary) var(--color-primary) !important;
-	}
-
-	::-webkit-scrollbar-track {
-		background: var(--color-primary) !important;
-	}
-
-	::-webkit-scrollbar-thumb {
-		background-color: var(--color-secondary) !important;
+	code,
+	kbd,
+	pre {
+		@apply font-mono;
 	}
 }
 
-/* Custom components */
 @layer components {
 	.all-prose {
-		@apply prose prose-lg max-w-none lg:prose-xl print:text-xs prose-headings:scroll-mt-16 prose-a:text-primary prose-a:transition prose-a:hover:text-accent;
+		@apply prose max-w-none text-foreground print:prose-sm print:text-black prose-headings:scroll-mt-20 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-foreground prose-h2:text-2xl prose-h3:text-lg prose-p:leading-7 prose-p:text-foreground/90 prose-a:font-medium prose-a:text-primary prose-a:underline prose-a:decoration-primary/40 prose-a:underline-offset-4 prose-a:transition-colors hover:prose-a:decoration-primary prose-blockquote:border-l-primary/50 prose-blockquote:text-foreground/85 prose-strong:font-semibold prose-strong:text-foreground prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.875em] prose-code:font-normal prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-li:text-foreground/90 prose-hr:border-border;
+		--tw-prose-pre-bg: var(--twp-background);
+		--tw-prose-pre-code: var(--twp-identifier);
+	}
+
+	.all-prose pre.twinkleplop,
+	pre.twinkleplop {
+		@apply my-4 overflow-x-auto rounded-lg border border-border p-4 font-mono text-[0.8125rem] leading-6;
+		background-color: var(--twp-background);
+		color: var(--twp-identifier);
+	}
+
+	.all-prose pre.twinkleplop code,
+	pre.twinkleplop code {
+		@apply bg-transparent p-0 text-inherit;
 	}
 }
 
-/* Plugin configurations */
-@plugin '@tailwindcss/typography';
-@plugin 'daisyui' {
-	themes:
-		dracula,
-		aqua,
-		black,
-		bumblebee,
-		corporate,
-		cupcake,
-		cyberpunk,
-		dark,
-		forest,
-		halloween,
-		light --default,
-		night,
-		synthwave,
-		wireframe;
+@page {
+	size: A4 portrait;
+	margin: 9.5mm 12mm;
+}
+
+@media print {
+	:root,
+	[data-theme],
+	[data-theme='dark'],
+	[data-theme='night'],
+	[data-theme='dracula'],
+	[data-theme='forest'],
+	[data-theme='light'],
+	[data-theme='corporate'],
+	.dark {
+		--background: #ffffff !important;
+		--foreground: #111111 !important;
+		--card: #ffffff !important;
+		--card-foreground: #111111 !important;
+		--popover: #ffffff !important;
+		--popover-foreground: #111111 !important;
+		--primary: #111111 !important;
+		--primary-foreground: #ffffff !important;
+		--secondary: #f3f4f6 !important;
+		--secondary-foreground: #111111 !important;
+		--muted: #f3f4f6 !important;
+		--muted-foreground: #374151 !important;
+		--accent: #f3f4f6 !important;
+		--accent-foreground: #111111 !important;
+		--destructive: #111111 !important;
+		--destructive-foreground: #ffffff !important;
+		--border: #d1d5db !important;
+		--input: #d1d5db !important;
+		--ring: #111111 !important;
+	}
+
+	html,
+	body {
+		background: #ffffff !important;
+		color: #111111 !important;
+		font-size: 9pt;
+		line-height: 1.36;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	a {
+		color: #111111 !important;
+		text-decoration: none !important;
+	}
+
+	.all-prose {
+		color: #111111 !important;
+		font-size: 8.65pt !important;
+		line-height: 1.36 !important;
+	}
+
+	.all-prose p,
+	.all-prose li,
+	.all-prose strong,
+	.all-prose h2,
+	.all-prose h3,
+	.all-prose blockquote {
+		color: #111111 !important;
+		line-height: 1.36 !important;
+	}
+
+	.all-prose li::marker {
+		color: #374151 !important;
+	}
+
+	.all-prose p {
+		margin-top: 0.18rem !important;
+		margin-bottom: 0.25rem !important;
+	}
+
+	.all-prose ul {
+		margin-top: 0.18rem !important;
+		margin-bottom: 0.25rem !important;
+		padding-left: 1rem !important;
+	}
+
+	.all-prose li {
+		margin-top: 0.1rem !important;
+		margin-bottom: 0.1rem !important;
+	}
 }

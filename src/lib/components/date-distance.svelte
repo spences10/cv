@@ -5,8 +5,8 @@
 		from = Date.now(),
 		to = Date.now(),
 	}: {
-		from: string | number;
-		to: string | number;
+		from?: string | number;
+		to?: string | number;
 	} = $props();
 
 	const distance = $derived(

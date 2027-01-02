@@ -1,16 +1,43 @@
 import adapter from '@sveltejs/adapter-node';
-import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { mdsvex } from 'mdsvex';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
-import { playwright } from 'vite-plus/test/browser-playwright';
+import { mdsvex } from 'mdsvex';
 import { defineConfig } from 'vite-plus';
+import { playwright } from 'vite-plus/test/browser-playwright';
+import {
+	build_highlight_options,
+	code_block_warning_filter,
+} from './src/lib/markdown/highlighter.ts';
 
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		mdsvex({ extensions: ['.md'] }),
+		mdsvex({
+			extensions: ['.md'],
+			highlight: build_highlight_options,
+			parse_plugins: [
+				{
+					sequential: true,
+					link: {
+						parse(node) {
+							return () => {
+								if (/^(?:https?:)?\/\//i.test(node.href ?? '')) {
+									node.attrs.target = '_blank';
+									node.attrs.rel = 'noopener noreferrer';
+								}
+							};
+						},
+					},
+				},
+			],
+		}),
 		sveltekit({
+			dynamicCompileOptions({ filename, code }) {
+				if (filename.endsWith('.md')) {
+					return { warningFilter: code_block_warning_filter(code) };
+				}
+			},
 			adapter: adapter(),
 			compilerOptions: { experimental: { async: true } },
 			experimental: { remoteFunctions: true },

@@ -1,14 +1,23 @@
 <script lang="ts">
-	import { site_description } from '#lib/config.js';
-	import {
-		Basics,
-		Interests,
-		Projects,
-		WebDevReferences,
-		Work,
-	} from '#lib/copy/index.js';
-	import { create_page_schema, create_seo_config } from '#lib/seo.js';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import { Head, SchemaOrg } from 'svead';
+	import {
+		DD,
+		RoleDetails,
+		Testimonial,
+	} from '#lib/components/index.js';
+	import { Separator } from '#lib/components/ui/separator/index.js';
+	import { site_description, site_url } from '#lib/config.js';
+	import {
+		earlier_experience,
+		interests,
+		profile,
+		projects,
+		roles,
+		testimonials,
+	} from '#lib/data/cv.js';
+	import { create_page_schema, create_seo_config } from '#lib/seo.js';
 
 	const title = `Scott Spence CV — Product Engineer & AI Engineering Lead`;
 	const seo_config = create_seo_config({
@@ -20,13 +29,275 @@
 		description: site_description,
 		page_type: 'ProfilePage',
 	});
+
+	const project_groups = [
+		{
+			key: 'agent-harness',
+			label: 'Coding-Agent Harnesses & Orchestration',
+			items: projects.filter((p) => p.category === 'agent-harness'),
+		},
+		{
+			key: 'knowledge-mcp',
+			label: 'Knowledge Retrieval, Recall & MCP Tooling',
+			items: projects.filter((p) => p.category === 'knowledge-mcp'),
+		},
+		{
+			key: 'svelte-oss',
+			label: 'Svelte Ecosystem',
+			items: projects.filter((p) => p.category === 'svelte-oss'),
+		},
+	] as const;
+
+	const featured_projects = projects.filter((p) => p.featured);
 </script>
 
 <Head {seo_config} />
 <SchemaOrg {schema} />
 
-<Basics />
-<Work />
-<WebDevReferences />
-<Projects />
-<Interests />
+<article class="all-prose mb-8 print:mb-3">
+	<p class="text-lg font-medium text-foreground print:text-[10pt]">
+		{profile.headline}
+	</p>
+
+	<p>
+		<strong>
+			<DD from={profile.milestones.typescript_since} /> of TypeScript
+		</strong>
+		and
+		<strong>
+			<DD from={profile.milestones.commercial_dev_since} /> in
+			commercial software teams
+		</strong>
+		(following
+		<DD
+			from={profile.milestones.analyst_start}
+			to={profile.milestones.analyst_end}
+		/>
+		as a senior financial-services analyst developer). Proven record
+		taking production AI platforms from prototype to enterprise scale
+		—
+		<strong>reducing customer-service handle time by 40%</strong>,
+		leading <strong>12 developers across two teams</strong>, and
+		shipping a
+		<strong>~$20m underwriting platform in six weeks</strong>
+		with deterministic coding-agent guardrails.
+	</p>
+</article>
+
+<Separator class="my-8 print:my-2.5" />
+
+<section
+	aria-labelledby="experience-heading"
+	class="space-y-8 print:space-y-2.5"
+>
+	<h2
+		id="experience-heading"
+		class="text-2xl font-bold tracking-tight text-foreground print:mb-1 print:text-[10pt] print:tracking-wider print:text-black print:uppercase"
+	>
+		Experience
+	</h2>
+
+	{#each roles as role, index (role.id)}
+		<article
+			id={role.id}
+			class="scroll-mt-20 print:break-inside-avoid"
+		>
+			<RoleDetails
+				position={role.position}
+				company={role.company}
+				startDate={role.start_date}
+				endDate={role.end_date ?? ''}
+			/>
+
+			<div class="all-prose">
+				{#each role.summary as paragraph}
+					<p>{paragraph}</p>
+				{/each}
+
+				{#if role.highlights.length}
+					<ul>
+						{#each role.highlights as highlight}
+							<li>{highlight}</li>
+						{/each}
+					</ul>
+				{/if}
+			</div>
+
+			{#if role.case_study_slug}
+				<div class="mt-3 print:hidden">
+					<a
+						href={`/work/${role.case_study_slug}`}
+						class="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
+					>
+						Read architecture deep dive
+						<ArrowRight class="size-3.5" />
+					</a>
+				</div>
+			{/if}
+		</article>
+
+		{#if index < roles.length - 1}
+			<Separator class="print:my-2" />
+		{/if}
+	{/each}
+
+	<!-- Screen: clear clickable cards for earlier career pages -->
+	<div class="grid gap-3 pt-2 sm:grid-cols-2 print:hidden">
+		{#each earlier_experience as past (past.id)}
+			<a
+				href={past.path}
+				class="group flex flex-col justify-between gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/60"
+			>
+				<div class="space-y-1">
+					<div class="flex items-center justify-between gap-2">
+						<span
+							class="text-sm font-semibold text-foreground group-hover:text-primary"
+						>
+							{past.title}
+						</span>
+						<ArrowRight
+							class="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+						/>
+					</div>
+					<p class="font-mono text-xs text-muted-foreground">
+						{past.period}
+					</p>
+					<p class="text-xs leading-5 text-muted-foreground">
+						{past.summary}
+					</p>
+				</div>
+			</a>
+		{/each}
+	</div>
+
+	<!-- Print: compact 1-line summary to stay cleanly on 2 A4 pages -->
+	<p class="hidden text-[8.5pt] text-[#374151] print:block">
+		<strong class="font-semibold text-black">
+			Earlier roles (2005–2023):
+		</strong>
+		Developer Relations at Storyblok, Developer Advocate at GraphCMS
+		(Hygraph), Web Developer at Karmarama &amp; Zaizi
+		(mecv.xyz/early-webdev-exp), and 12 years as a senior Analyst
+		Developer building automation in financial services
+		(mecv.xyz/non-webdev-exp).
+	</p>
+</section>
+
+<Separator class="my-9 print:my-2.5" />
+
+<section
+	id="projects"
+	aria-labelledby="projects-heading"
+	class="scroll-mt-20 space-y-5 print:break-inside-avoid print:space-y-1.5"
+>
+	<div class="flex flex-wrap items-baseline justify-between gap-2">
+		<h2
+			id="projects-heading"
+			class="text-2xl font-bold tracking-tight text-foreground print:text-[10pt] print:tracking-wider print:text-black print:uppercase"
+		>
+			Selected Open Source &amp; AI Tooling
+		</h2>
+		<a
+			href="/work/composable-coding-agent-ecosystem"
+			class="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline print:hidden"
+		>
+			How the ecosystem fits together
+			<ArrowRight class="size-3" />
+		</a>
+	</div>
+
+	<!-- Compact 2-column grid for crisp 2-page print layout -->
+	<div class="hidden grid-cols-2 gap-x-5 gap-y-1.5 print:grid">
+		{#each featured_projects as project (project.id)}
+			<div class="text-[8.5pt] leading-[1.35] text-black">
+				<strong class="font-semibold">{project.name}:</strong>
+				{project.print_summary ?? project.summary}
+			</div>
+		{/each}
+	</div>
+
+	<!-- Full grouped ecosystem on screen -->
+	<div class="space-y-6 print:hidden">
+		{#each project_groups as group (group.key)}
+			<div>
+				<h3
+					class="mb-2.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+				>
+					{group.label}
+				</h3>
+				<ul class="space-y-2.5">
+					{#each group.items as project (project.id)}
+						<li class="text-[0.95rem] leading-7">
+							<a
+								href={project.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex items-center gap-1 font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+							>
+								{project.name}
+								<ArrowUpRight class="size-3.5 opacity-70" />
+							</a>
+							<span class="text-foreground/90">
+								— {project.summary}
+							</span>
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/each}
+	</div>
+</section>
+
+<Separator class="my-9 print:my-2.5" />
+
+<section
+	id="testimonials"
+	aria-labelledby="testimonials-heading"
+	class="scroll-mt-20 print:break-inside-avoid"
+>
+	<h2
+		id="testimonials-heading"
+		class="mb-5 text-2xl font-bold tracking-tight text-foreground print:mb-1.5 print:text-[10pt] print:tracking-wider print:text-black print:uppercase"
+	>
+		References
+	</h2>
+	{#each testimonials as item (item.id)}
+		<Testimonial
+			name={item.name}
+			title={item.title}
+			date={item.date}
+			relationship={item.relationship}
+			print_quote={item.print_quote}
+			paragraphs={item.paragraphs}
+		/>
+	{/each}
+</section>
+
+<Separator class="my-9 print:hidden" />
+
+<section
+	id="interests"
+	aria-labelledby="interests-heading"
+	class="scroll-mt-20 print:hidden"
+>
+	<h2
+		id="interests-heading"
+		class="mb-4 text-2xl font-bold tracking-tight text-foreground"
+	>
+		Interests
+	</h2>
+	<ul
+		class="list-disc space-y-1.5 pl-5 text-[0.95rem] leading-7 text-foreground/90"
+	>
+		{#each interests as item (item)}
+			<li>{item}</li>
+		{/each}
+	</ul>
+</section>
+
+<div
+	class="mt-3 hidden border-t border-black/20 pt-2 text-center font-mono text-[7.5pt] text-[#374151] print:block"
+>
+	Interactive CV, architecture deep dives, open-source telemetry &amp;
+	WebMCP tools: {site_url}
+</div>

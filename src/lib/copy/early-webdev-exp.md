@@ -41,7 +41,7 @@ Building with SvelteKit, main stage at Connect Tech 2022, Atlanta.
 
 </section>
 
-<span class="divider before:bg-primary after:bg-primary mb-10 print:mb-0"></span>
+<hr class="my-8 border-border print:my-4" />
 
 <RoleDetails
   position="Developer Advocate"
@@ -82,7 +82,7 @@ Svelte.
 
 </section>
 
-<span class="divider before:bg-primary after:bg-primary mb-10 print:mb-0"></span>
+<hr class="my-8 border-border print:my-4" />
 
 <!-- Links -->
 
@@ -131,7 +131,7 @@ Worked on custom built CMS for client using vanilla React.
 
 </section>
 
-<span class="divider before:bg-primary after:bg-primary mb-10 print:mb-0"></span>
+<hr class="my-8 border-border print:my-4" />
 
 <RoleDetails
   position="Front-End Developer"
@@ -157,4 +157,4 @@ Working in an agile team in the delivery of initial sprints of the
 
 </section>
 
-<span class="divider before:bg-primary after:bg-primary mb-10 print:mb-0"></span>
+<hr class="my-8 border-border print:my-4" />

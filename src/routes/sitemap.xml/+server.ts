@@ -1,6 +1,15 @@
+import { case_studies } from '#lib/data/case-studies.js';
 import { canonical_url } from '#lib/seo.js';
 
-const sitemap_paths = [`/`, `/early-webdev-exp`, `/non-webdev-exp`];
+const sitemap_paths = [
+	`/`,
+	`/work`,
+	...case_studies.map((study) => `/work/${study.slug}`),
+	`/oss`,
+	`/agent`,
+	`/early-webdev-exp`,
+	`/non-webdev-exp`,
+];
 
 export const GET = () => {
 	const urls = sitemap_paths
