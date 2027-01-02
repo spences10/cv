@@ -54,24 +54,24 @@
 	};
 </script>
 
-<div class="mb-5 print:mb-2">
+<div class="mb-4 print:mb-1 print:break-after-avoid">
 	<div
-		class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline print:flex-row"
+		class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline print:flex-row print:items-baseline"
 	>
-		<h2
-			class="text-2xl font-bold tracking-tight text-foreground sm:text-3xl print:text-xl print:text-black"
+		<h3
+			class="text-xl font-bold tracking-tight text-foreground sm:text-2xl print:text-[11.5pt] print:text-black"
 		>
 			{position}
-		</h2>
+		</h3>
 		<span
-			class="text-lg font-semibold text-primary sm:shrink-0 sm:whitespace-nowrap print:text-base print:text-black"
+			class="text-base font-semibold text-primary sm:shrink-0 sm:whitespace-nowrap print:text-[10pt] print:text-black"
 		>
 			{company}
 		</span>
 	</div>
 
 	<p
-		class="mt-1 font-mono text-xs font-medium text-muted-foreground print:text-black"
+		class="mt-0.5 font-mono text-xs font-medium text-muted-foreground print:text-[8pt] print:text-[#374151]"
 	>
 		{formatDates(startDate, endDate === null ? '' : endDate)}
 	</p>

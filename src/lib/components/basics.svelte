@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Globe from '@lucide/svelte/icons/globe';
 	import Mail from '@lucide/svelte/icons/mail';
+	import MapPin from '@lucide/svelte/icons/map-pin';
 	import { Separator } from '#lib/components/ui/separator/index.js';
 
 	const {
@@ -9,6 +10,7 @@
 		email,
 		github,
 		website,
+		location,
 		imgSrc,
 	}: {
 		name: string;
@@ -16,20 +18,21 @@
 		email: string;
 		github?: string;
 		website: string;
+		location?: string;
 		imgSrc?: string;
 	} = $props();
 </script>
 
-<section class="mb-8 print:mb-4">
-	<div class="flex items-end justify-between gap-4 print:-mt-4">
+<section class="mb-8 print:mb-3">
+	<div class="flex items-end justify-between gap-4 print:mt-0">
 		<div>
 			<h1
-				class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl print:text-2xl print:text-black"
+				class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl print:text-[22pt] print:leading-tight print:text-black"
 			>
 				{name}
 			</h1>
 			<p
-				class="mt-2 text-lg font-medium text-primary sm:text-xl print:mt-1 print:text-base print:text-black"
+				class="mt-2 text-lg font-medium text-primary sm:text-xl print:mt-0.5 print:text-[10.5pt] print:font-semibold print:text-black"
 			>
 				{label}
 			</p>
@@ -44,10 +47,10 @@
 		{/if}
 	</div>
 
-	<Separator class="my-5 print:my-2.5" />
+	<Separator class="my-5 print:my-2" />
 
 	<dl
-		class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground print:gap-x-4 print:text-xs print:text-black"
+		class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground print:gap-x-4 print:gap-y-1 print:text-[8.5pt] print:text-black"
 	>
 		<div>
 			<dt class="sr-only">Email address</dt>
@@ -109,5 +112,17 @@
 				</a>
 			</dd>
 		</div>
+
+		{#if location}
+			<div>
+				<dt class="sr-only">Location</dt>
+				<dd class="inline-flex items-center gap-2">
+					<MapPin
+						class="size-4 text-primary print:size-3.5 print:text-black"
+					/>
+					<span class="text-foreground">{location}</span>
+				</dd>
+			</div>
+		{/if}
 	</dl>
 </section>

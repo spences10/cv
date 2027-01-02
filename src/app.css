@@ -218,15 +218,90 @@
 	}
 }
 
+@page {
+	size: A4 portrait;
+	margin: 9.5mm 12mm;
+}
+
 @media print {
+	:root,
+	[data-theme],
+	[data-theme='dark'],
+	[data-theme='night'],
+	[data-theme='dracula'],
+	[data-theme='forest'],
+	[data-theme='light'],
+	[data-theme='corporate'],
+	.dark {
+		--background: #ffffff !important;
+		--foreground: #111111 !important;
+		--card: #ffffff !important;
+		--card-foreground: #111111 !important;
+		--popover: #ffffff !important;
+		--popover-foreground: #111111 !important;
+		--primary: #111111 !important;
+		--primary-foreground: #ffffff !important;
+		--secondary: #f3f4f6 !important;
+		--secondary-foreground: #111111 !important;
+		--muted: #f3f4f6 !important;
+		--muted-foreground: #374151 !important;
+		--accent: #f3f4f6 !important;
+		--accent-foreground: #111111 !important;
+		--destructive: #111111 !important;
+		--destructive-foreground: #ffffff !important;
+		--border: #d1d5db !important;
+		--input: #d1d5db !important;
+		--ring: #111111 !important;
+	}
+
 	html,
 	body {
 		background: #ffffff !important;
-		color: #000000 !important;
+		color: #111111 !important;
+		font-size: 9pt;
+		line-height: 1.36;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
 	}
 
 	a {
-		color: #000000 !important;
-		text-decoration: underline !important;
+		color: #111111 !important;
+		text-decoration: none !important;
+	}
+
+	.all-prose {
+		color: #111111 !important;
+		font-size: 8.65pt !important;
+		line-height: 1.36 !important;
+	}
+
+	.all-prose p,
+	.all-prose li,
+	.all-prose strong,
+	.all-prose h2,
+	.all-prose h3,
+	.all-prose blockquote {
+		color: #111111 !important;
+		line-height: 1.36 !important;
+	}
+
+	.all-prose li::marker {
+		color: #374151 !important;
+	}
+
+	.all-prose p {
+		margin-top: 0.18rem !important;
+		margin-bottom: 0.25rem !important;
+	}
+
+	.all-prose ul {
+		margin-top: 0.18rem !important;
+		margin-bottom: 0.25rem !important;
+		padding-left: 1rem !important;
+	}
+
+	.all-prose li {
+		margin-top: 0.1rem !important;
+		margin-bottom: 0.1rem !important;
 	}
 }

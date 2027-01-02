@@ -121,6 +121,7 @@
 			email={profile.email}
 			github={profile.github}
 			website={profile.website}
+			location={profile.location}
 			imgSrc="/profile-pic.png"
 		/>
 	{/if}

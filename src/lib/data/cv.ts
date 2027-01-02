@@ -19,6 +19,7 @@ export interface Project {
 	category: 'agent-harness' | 'knowledge-mcp' | 'svelte-oss';
 	url: string;
 	summary: string;
+	print_summary?: string;
 	tags: string[];
 	featured?: boolean;
 }
@@ -29,6 +30,7 @@ export interface TestimonialItem {
 	title: string;
 	date: string;
 	relationship: string;
+	print_quote: string;
 	paragraphs: string[];
 }
 
@@ -65,61 +67,25 @@ export const profile = {
 
 export const roles: Role[] = [
 	{
-		id: 'consulting',
-		position: 'AI & Svelte Consultant',
-		company: 'OES Technology Ltd',
-		start_date: '2021-04-26',
-		end_date: null,
-		summary: [
-			'Independent consultancy taking products from prototype to production and helping engineering teams adopt coding agents without lowering architectural standards. Contract product engineering, engineering leadership, and Svelte expertise.',
-			'Product delivery covers SvelteKit and TypeScript platforms, cloud infrastructure, and production AI features. Coding-agent engineering covers deterministic guardrails, architecture boundary checks, searchable project knowledge, evals, and review workflows that keep teams in control while moving fast.',
-			'Recognised by the Svelte core team as a Svelte Ambassador for sustained community contributions. Co-founder and organiser of Svelte Society London (running monthly community events since November 2021), international conference speaker, and technical author at scottspence.com with 2.1M+ page views and 791K+ unique visitors across 240+ articles.',
-		],
-		highlights: [
-			'Authored 21 open-source MCP (Model Context Protocol) servers and tools since January 2025, accumulating 1,400+ GitHub stars, 260+ forks, and 11,000+ monthly npm downloads across search, memory, SQLite access, and workflow automation.',
-			'Built a cohesive open-source coding-agent toolkit — Svarness, wiki0, omnirecall, nopeek, and MCPick — focused on context hygiene, session recall, secret safety, and repeatable verification.',
-			'Speak and write on composable coding-agent harnesses, collaborative multi-agent teams, and persistent knowledge retrieval beyond context windows.',
-		],
-		metrics: [
-			'2.1M+ blog page views',
-			'21 MCP servers · 1,400+ stars',
-			'Svelte Ambassador',
-		],
-		tags: [
-			'SvelteKit',
-			'TypeScript',
-			'AI Engineering',
-			'Coding Agents',
-			'MCP',
-			'WebMCP',
-			'Technical Writing',
-			'Speaking',
-			'Consulting',
-		],
-		case_study_slug: 'composable-coding-agent-ecosystem',
-	},
-	{
 		id: 'cloud-lobsters',
 		position: 'Product Engineer',
 		company: 'Cloud Lobsters',
 		start_date: '2026-03-16',
 		end_date: '2026-09-30',
 		summary: [
-			'Product engineer building client-facing insurance platforms, internal tools, and AI-assisted engineering workflows across SvelteKit, TypeScript, Azure/AWS cloud infrastructure, and LLM tooling. Architected a live reinsurance underwriting platform supporting roughly $20m in business, designed from day one for safe, high-standard coding-agent collaboration.',
+			'Built production insurance platforms, cloud infrastructure, and agent-safe engineering workflows across SvelteKit, TypeScript, Azure/AWS, and SQLite retrieval.',
 		],
 		highlights: [
-			'Took a reinsurance underwriting platform from a clickable prototype with no backend to production in the client’s private Azure network in about six weeks, working solo for the first two months across the monorepo, web app, worker, rules, database, and domain packages. After handover, the team raised maximum underwriting capacity by over 130% (an eight-figure increase) in one week through rules and configuration rather than a rebuild.',
-			'Maintained and extended a live UK deposit-replacement insurance platform, then built its claims platform from specification to production in about five weeks — covering mobile-only video evidence with location verification, transcription, tenant responses, and adjuster workflows. Discovered and repaired broken off-site production backups.',
-			'Built deterministic architecture guardrails so coding agents could not erode codebase boundaries: AST-parsed blocking module-boundary rules, data-ownership checks, route-data checks, and CI gates that still guard production deploys and were adopted in a second product.',
-			'Created a zero-dependency SQLite FTS5 documentation search CLI with fact extraction so coding agents retrieve exact requirements, schema notes, and decisions on demand across 291 documents instead of flooding context windows. Later open-sourced as wiki0.',
-			'Engineered a verified client-release export pipeline ensuring clients receive only their application code while internal agency docs, agent skills, and delivery tooling remain isolated — failing the build if internal paths leak.',
-			'Delivered cloud infrastructure and operational work across AWS and Azure: ECS/Container Apps, RDS/PostgreSQL, SES email, storage, secrets management, Terraform PRs, DNS, and production debugging.',
+			'Took a reinsurance underwriting platform (~$20m business volume) from clickable prototype to private Azure production in ~6 weeks (solo for 2 months); post-handover, the team increased max capacity by 130%+ in one week via rules/config without rebuilding.',
+			'Shipped a UK insurance claims platform from spec to production in ~5 weeks (mobile video evidence, location checks, transcription, adjuster workflows) and repaired broken off-site production backups.',
+			'Enforced deterministic coding-agent guardrails via AST-parsed module-boundary, data-ownership, and route checks in CI; retained and extended post-handover and adopted across a second product.',
+			'Built a zero-dependency SQLite FTS5 docs search CLI across 291 project docs so agents fetch cited decisions on demand (open-sourced as wiki0), plus a verified client-release export pipeline and AWS/Azure/Terraform ops.',
 		],
 		metrics: [
-			'~$20m underwriting platform in 6 weeks',
-			'130%+ capacity lift via config',
+			'~$20m platform in 6 weeks',
+			'+130% capacity via config',
 			'Claims platform in 5 weeks',
-			'291 docs indexed in SQLite FTS5',
+			'291 docs in SQLite FTS5',
 		],
 		tags: [
 			'SvelteKit',
@@ -144,20 +110,18 @@ export const roles: Role[] = [
 		start_date: '2023-09-11',
 		end_date: '2026-02-23',
 		summary: [
-			'Engineering team lead for a SvelteKit monorepo ecosystem powering AI customer service agents. Led 12 developers across two product teams (Customer Portal: 8, Smart Agent: 4) and served as primary architect for infrastructure, security, observability, and AI runtime decisions.',
+			'Led 12 developers across Customer Portal (8) and Smart Agent (4) teams in a SvelteKit monorepo powering enterprise AI customer-service agents; primary architect for AI runtime, security, and observability.',
 		],
 		highlights: [
-			'Architected and shipped claude-sdk-runtime, a production AI customer service agent runtime on AWS ECS with Amazon Bedrock integration. Intelligent skill-based routing across chat, email, and SMS reduced average handle time (AHT) by 40% for enterprise accounts.',
-			'Aligned AI observability across Langfuse and S3 trace archives, coordinating parallel multi-agent workstreams to validate trace parity, pricing telemetry, tool events, and automated GDPR-compliant trace cleanup.',
-			'Pioneered structured coding-agent workflows across the engineering organisation — consolidating reusable skills, parallel worktree execution, and verification checklists across security, infrastructure, and runtime delivery.',
-			'Led the Svelte 5 migration of the primary platform off a coupled Svelte 4 shared UI package onto native shadcn-svelte components, enabling 4 dependent applications to ship independently, and migrated high-risk fetch patterns to SvelteKit remote functions.',
-			'Built reusable route-level ownership-validation security middleware across API endpoints and resolved high-severity production incidents including shadow-mode isolation issues and caching regressions.',
-			'Evaluated and benchmarked the Vite 8 / Rolldown / OXC toolchain ahead of release to prepare monorepo build performance and plugin compatibility.',
+			'Architected claude-sdk-runtime on AWS ECS with Amazon Bedrock; skill-based routing across chat, email, and SMS reduced average handle time (AHT) by 40% for enterprise accounts.',
+			'Aligned AI observability across Langfuse and S3 trace archives (tool events, pricing telemetry, automated GDPR trace cleanup) and built reusable route-level ownership-validation security middleware.',
+			'Migrated the primary platform off a coupled Svelte 4 shared UI library onto Svelte 5 and native shadcn-svelte, enabling 4 dependent apps to ship independently, and moved high-risk fetches to SvelteKit remote functions.',
+			'Pioneered team-wide coding-agent workflows (reusable skills, parallel worktrees, verification checklists) and benchmarked Vite 8 / Rolldown / OXC ahead of release.',
 		],
 		metrics: [
-			'40% reduction in average handle time',
-			'Led 12 developers across 2 teams',
-			'4 apps decoupled via Svelte 5',
+			'−40% average handle time',
+			'Led 12 devs (2 teams)',
+			'4 apps decoupled on Svelte 5',
 		],
 		tags: [
 			'AI Agents',
@@ -175,6 +139,38 @@ export const roles: Role[] = [
 		],
 		case_study_slug: 'production-ai-agent-runtime',
 	},
+	{
+		id: 'consulting',
+		position: 'AI & Svelte Consultant',
+		company: 'OES Technology Ltd',
+		start_date: '2021-04-26',
+		end_date: null,
+		summary: [
+			'Independent consultancy delivering prototype-to-production SvelteKit/TypeScript products and helping engineering teams adopt coding agents with deterministic guardrails and verification.',
+		],
+		highlights: [
+			'Authored 21 open-source MCP servers and developer tools since Jan 2025 (1,400+ GitHub stars, 260+ forks, 11k+ monthly npm downloads) plus a composable coding-agent stack (Svarness, wiki0, omnirecall, nopeek, MCPick).',
+			'Recognised Svelte Ambassador, co-founder/organiser of Svelte Society London (monthly events since Nov 2021), and international conference speaker on agent harnesses, collaborative teams, and persistent knowledge.',
+			'Technical author at scottspence.com with 2.1M+ page views and 791K+ unique visitors across 240+ practical SvelteKit, TypeScript, and AI engineering articles.',
+		],
+		metrics: [
+			'21 MCP tools · 1,400+ stars',
+			'2.1M+ blog page views',
+			'Svelte Ambassador',
+		],
+		tags: [
+			'SvelteKit',
+			'TypeScript',
+			'AI Engineering',
+			'Coding Agents',
+			'MCP',
+			'WebMCP',
+			'Technical Writing',
+			'Speaking',
+			'Consulting',
+		],
+		case_study_slug: 'composable-coding-agent-ecosystem',
+	},
 ];
 
 export const projects: Project[] = [
@@ -185,6 +181,8 @@ export const projects: Project[] = [
 		url: 'https://svarness.com',
 		summary:
 			'Open-source terminal coding-agent harness built with Svelte and OpenTUI. Supports inline diff review, session rewind, isolated replay/evals, and coordinated multi-agent workflows.',
+		print_summary:
+			'Terminal coding-agent harness (Svelte + OpenTUI) with diff review, rewind, and evals.',
 		tags: [
 			'Svelte',
 			'OpenTUI',
@@ -201,6 +199,8 @@ export const projects: Project[] = [
 		url: 'https://my-pi.dev',
 		summary:
 			'Composable terminal coding-agent environment combining MCP, LSP diagnostics, reusable skills, session recall, evals, telemetry, secret handling, and multi-agent workflows.',
+		print_summary:
+			'Composable coding-agent environment with MCP, LSP diagnostics, skills, and evals.',
 		tags: [
 			'MCP',
 			'LSP',
@@ -227,6 +227,8 @@ export const projects: Project[] = [
 		url: 'https://wiki0.app',
 		summary:
 			'Documentation search for coding agents. Indexes a repository’s docs into SQLite FTS5 and returns cited sections on demand so agents read only what they need.',
+		print_summary:
+			'Zero-dep SQLite FTS5 docs search returning cited sections for coding agents.',
 		tags: ['SQLite', 'FTS5', 'Retrieval', 'Documentation', 'CLI'],
 		featured: true,
 	},
@@ -237,6 +239,8 @@ export const projects: Project[] = [
 		url: 'https://github.com/spences10/omnirecall',
 		summary:
 			'Unified local archive and search across past coding-agent sessions (Pi, Claude Code, Codex, OpenCode, and Svarness) with bounded context and evidence recall.',
+		print_summary:
+			'Unified local SQLite search archive across Pi, Claude Code, Codex, and OpenCode sessions.',
 		tags: ['Session Recall', 'SQLite', 'Claude Code', 'Codex', 'CLI'],
 		featured: true,
 	},
@@ -247,6 +251,8 @@ export const projects: Project[] = [
 		url: 'https://github.com/spences10?tab=repositories&q=mcp&type=source',
 		summary:
 			'21 Model Context Protocol servers and tools built since January 2025 (1,400+ GitHub stars, 260+ forks, 11,000+ monthly npm downloads), anchored by mcp-omnisearch (Code Mode search gateway) and mcp-sqlite-tools.',
+		print_summary:
+			'21 MCP tools (1,400+ stars, 11k+ monthly npm downloads) incl. mcp-omnisearch & mcp-sqlite-tools.',
 		tags: ['MCP', 'Code Mode', 'SQLite', 'Search', 'Open Source'],
 		featured: true,
 	},
@@ -275,7 +281,10 @@ export const projects: Project[] = [
 		url: 'https://sveltest.dev',
 		summary:
 			'Maintained Svelte 5 testing examples and guidance for Vitest Browser Mode, Playwright, and AI-assisted development.',
+		print_summary:
+			'Svelte 5 testing patterns for Vitest Browser Mode, Playwright, and agentic workflows.',
 		tags: ['Svelte 5', 'Vitest', 'Playwright', 'Testing'],
+		featured: true,
 	},
 	{
 		id: 'svead',
@@ -292,33 +301,27 @@ export const skill_groups: SkillGroup[] = [
 	{
 		category: 'AI & Agent Infrastructure',
 		skills: [
-			'Claude API & Agent SDK',
-			'Multi-agent orchestration & harnesses',
-			'MCP & WebMCP',
-			'SQLite FTS5 knowledge retrieval',
-			'Langfuse, OpenTelemetry & evals',
-			'Deterministic CI guardrails',
+			'Claude API, Agent SDK & Bedrock',
+			'Multi-agent harnesses & evals',
+			'MCP, WebMCP & SQLite FTS5',
+			'Langfuse, OpenTelemetry & CI guardrails',
 		],
 	},
 	{
 		category: 'Product Engineering',
 		skills: [
-			'Svelte 5 & SvelteKit',
-			'TypeScript (including TS 7)',
+			'Svelte 5, SvelteKit & TypeScript',
 			'shadcn-svelte & Tailwind CSS',
-			'Node.js & Vite / Vite+',
+			'Node.js, Vite+ & pnpm monorepos',
 			'Vitest Browser Mode & Playwright',
-			'Accessibility & SEO',
 		],
 	},
 	{
 		category: 'Cloud & Delivery',
 		skills: [
-			'AWS (ECS, Bedrock, RDS, S3, SES)',
-			'Azure (Container Apps, Private Networking)',
-			'PostgreSQL & SQLite',
-			'Terraform & Docker',
-			'GitHub Actions & Monorepos (pnpm)',
+			'AWS (ECS, RDS, S3, SES, IAM)',
+			'Azure (Container Apps, Private Net)',
+			'PostgreSQL, SQLite & Terraform',
 			'Security middleware & GDPR retention',
 		],
 	},
@@ -326,11 +329,27 @@ export const skill_groups: SkillGroup[] = [
 
 export const testimonials: TestimonialItem[] = [
 	{
+		id: 'chris-ellis',
+		name: 'Chris Ellis',
+		title: 'Senior Director, AI Lab at Accordion',
+		date: '2026-02-24',
+		relationship: 'managed Scott directly at XtendOps',
+		print_quote:
+			'He owned the runtime architecture and consistently found the right level of abstraction. When production exposed things we hadn’t anticipated, he adapted quickly... Engineers wrote better code because Scott was reading it.',
+		paragraphs: [
+			'Scott joined my team at XtendOps when we were building an AI platform from scratch and shipping agentic systems into enterprise accounts. He owned the runtime architecture and consistently found the right level of abstraction. When production exposed things we hadn’t anticipated, he adapted quickly.',
+			'He’s a genuine generalist. Broad experience across web development, comfortable anywhere in the stack (TypeScript, AWS, Svelte), and aware of what’s changing in the SWE ecosystem before the rest of the team. That meant he could assess new tools and approaches on their merits rather than defaulting to what he already knew. He’s forward-thinking without being reckless about it.',
+			'On the team, he raised the standard through code reviews and pairing. Engineers wrote better code because Scott was reading it. He was generous with his time and patient with questions, which made him a great mentor for more junior engineers.',
+		],
+	},
+	{
 		id: 'tara-whitaker',
 		name: 'Tara Whitaker',
 		title: 'CFO, Cloud Lobsters',
 		date: '2026-09-23',
 		relationship: 'managed Scott directly at Cloud Lobsters',
+		print_quote:
+			'Scott made an immediate impact. He quickly understood both the technical challenges and the commercial objectives behind the work... His deep knowledge of Svelte and practical experience with AI tooling helped us make better technical decisions.',
 		paragraphs: [
 			'I worked closely with Scott during his six-month engagement with Cloud Lobsters, where he joined us at a critical stage to strengthen our Svelte and AI development capabilities.',
 			'Scott made an immediate impact. He quickly understood both the technical challenges and the commercial objectives behind the work, enabling him to contribute meaningfully from the outset. His deep knowledge of Svelte and practical experience with AI tooling helped us make better technical decisions and establish strong foundations for the project.',
@@ -344,22 +363,12 @@ export const testimonials: TestimonialItem[] = [
 		title: 'CEO, Cloud Lobsters',
 		date: '2026-09-23',
 		relationship: 'managed Scott directly at Cloud Lobsters',
+		print_quote:
+			'We brought Scott into Cloud Lobsters for six months as our AI and Svelte expert, and he delivered from day one... Scott is a sharp, dependable engineer who we would bring back without hesitation.',
 		paragraphs: [
 			'We brought Scott into Cloud Lobsters for six months as our AI and Svelte expert, and he delivered from day one. He got up to speed quickly, bringing deep Svelte/SvelteKit and AI tooling expertise that raised the bar across the team.',
 			'His input was particularly valuable early on, helping shape the technical direction and establish solid foundations for the project.',
 			'Scott is a sharp, dependable engineer who we would bring back without hesitation. I would highly recommend him to any team looking for Svelte or AI engineering expertise.',
-		],
-	},
-	{
-		id: 'chris-ellis',
-		name: 'Chris Ellis',
-		title: 'Senior Director, AI Lab at Accordion',
-		date: '2026-02-24',
-		relationship: 'managed Scott directly at XtendOps',
-		paragraphs: [
-			'Scott joined my team at XtendOps when we were building an AI platform from scratch and shipping agentic systems into enterprise accounts. He owned the runtime architecture and consistently found the right level of abstraction. When production exposed things we hadn’t anticipated, he adapted quickly.',
-			'He’s a genuine generalist. Broad experience across web development, comfortable anywhere in the stack (TypeScript, AWS, Svelte), and aware of what’s changing in the SWE ecosystem before the rest of the team. That meant he could assess new tools and approaches on their merits rather than defaulting to what he already knew. He’s forward-thinking without being reckless about it.',
-			'On the team, he raised the standard through code reviews and pairing. Engineers wrote better code because Scott was reading it. He was generous with his time and patient with questions, which made him a great mentor for more junior engineers.',
 		],
 	},
 ];

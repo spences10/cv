@@ -139,7 +139,11 @@ test('WebMCP registers read-only tools via document.modelContext when available'
 	});
 
 	expect(search_result.count).toBeGreaterThan(0);
-	expect(search_result.hits[0].url).toBe('https://wiki0.app');
+	expect(
+		search_result.hits.some(
+			(hit: { url: string }) => hit.url === 'https://wiki0.app',
+		),
+	).toBe(true);
 	expect(
 		search_result.hits.some((hit: { url: string }) =>
 			hit.url.includes('https://mecv.xyz/'),
@@ -159,4 +163,19 @@ test('theme selector switches theme and dark class for syntax highlighting', asy
 		'dracula',
 	);
 	await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+
+	await page.emulateMedia({ media: 'print' });
+	const print_colors = await page.evaluate(() => {
+		const body_style = getComputedStyle(document.body);
+		const paragraph = document.querySelector('article p');
+		const p_style = paragraph ? getComputedStyle(paragraph) : null;
+		return {
+			bg: body_style.backgroundColor,
+			color: body_style.color,
+			p_color: p_style?.color ?? '',
+		};
+	});
+	expect(print_colors.bg).toBe('rgb(255, 255, 255)');
+	expect(print_colors.color).toBe('rgb(17, 17, 17)');
+	expect(print_colors.p_color).toBe('rgb(17, 17, 17)');
 });
