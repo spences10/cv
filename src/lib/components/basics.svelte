@@ -39,11 +39,15 @@
 		</div>
 
 		{#if imgSrc !== undefined}
-			<img
-				src={imgSrc}
-				alt={name}
-				class="size-20 shrink-0 rounded-2xl border border-border object-cover shadow-xs transition-transform duration-200 hover:scale-[1.03] sm:size-24 print:hidden"
-			/>
+			<div
+				class="size-20 shrink-0 overflow-hidden rounded-full sm:size-24 print:hidden"
+			>
+				<img
+					src={imgSrc}
+					alt={name}
+					class="size-full object-cover blur transition-[filter] duration-200 hover:blur-none"
+				/>
+			</div>
 		{/if}
 	</div>
 

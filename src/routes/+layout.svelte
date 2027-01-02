@@ -17,6 +17,24 @@
 	import '../app.css';
 
 	let { children } = $props();
+	let nav_el = $state<HTMLElement | null>(null);
+	let nav_pill = $state({ left: 0, width: 0, ready: false });
+
+	function measure_nav() {
+		if (!nav_el) return;
+		const active = nav_el.querySelector<HTMLElement>(
+			'a[aria-current="page"]',
+		);
+		if (!active) {
+			nav_pill = { left: 0, width: 0, ready: false };
+			return;
+		}
+		nav_pill = {
+			left: active.offsetLeft,
+			width: active.offsetWidth,
+			ready: true,
+		};
+	}
 
 	const nav_items = [
 		{ href: '/', label: 'CV' },
@@ -46,12 +64,20 @@
 			excludedDomains: ['localhost'],
 		});
 
+		measure_nav();
+		const ro = nav_el ? new ResizeObserver(measure_nav) : null;
+		if (nav_el && ro) ro.observe(nav_el);
+
 		const unregister = register_webmcp_tools();
-		return () => unregister();
+		return () => {
+			ro?.disconnect();
+			unregister();
+		};
 	});
 
 	$effect(() => {
 		const url = `${page.url.pathname}${page.url.search}`;
+		measure_nav();
 
 		Fathom.trackPageview({
 			url,
@@ -76,18 +102,27 @@
 		class="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8"
 	>
 		<nav
+			bind:this={nav_el}
 			aria-label="Primary navigation"
-			class="flex items-center gap-1"
+			class="relative isolate flex items-center gap-1"
 		>
+			{#if nav_pill.ready}
+				<span
+					aria-hidden="true"
+					data-slot="nav-indicator"
+					class="pointer-events-none absolute inset-y-0 left-0 -z-10 rounded-md bg-accent transition-[transform,width] duration-200 ease-out motion-reduce:transition-none"
+					style="width: {nav_pill.width}px; transform: translateX({nav_pill.left}px);"
+				></span>
+			{/if}
 			{#each nav_items as item (item.href)}
 				<a
 					href={item.href}
 					aria-current={is_active(item.href) ? 'page' : undefined}
-					class="rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:text-sm {is_active(
+					class="relative z-10 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:text-sm {is_active(
 						item.href,
 					)
-						? 'bg-accent text-accent-foreground'
-						: 'text-muted-foreground hover:bg-muted hover:text-foreground'}"
+						? 'text-accent-foreground'
+						: 'text-muted-foreground hover:text-foreground'}"
 				>
 					{item.label}
 				</a>
