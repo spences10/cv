@@ -1,0 +1,162 @@
+import { expect, test } from '@playwright/test';
+
+test('canonical machine-readable endpoints stay in sync with CV data', async ({
+	request,
+}) => {
+	const [json_res, md_res, llms_res] = await Promise.all([
+		request.get('/cv.json'),
+		request.get('/cv.md'),
+		request.get('/llms.txt'),
+	]);
+
+	expect(json_res.ok()).toBe(true);
+	expect(md_res.ok()).toBe(true);
+	expect(llms_res.ok()).toBe(true);
+
+	expect(md_res.headers()['content-type']).toContain('text/markdown');
+	expect(llms_res.headers()['content-type']).toContain('text/plain');
+
+	const json = await json_res.json();
+	const md = await md_res.text();
+	const llms = await llms_res.text();
+
+	expect(json.roles).toHaveLength(3);
+	expect(json.case_studies).toHaveLength(3);
+	expect(md).toContain('Svarness');
+	expect(md).toContain('wiki0');
+	expect(llms).toContain('document.modelContext.registerTool');
+});
+
+test('engineering deep dives render architecture diagrams and highlighted code', async ({
+	page,
+}) => {
+	await page.goto('/work');
+	await expect(
+		page.getByRole('heading', { name: 'Engineering Deep Dives' }),
+	).toBeVisible();
+
+	await page
+		.getByRole('link', {
+			name: /Deterministic Guardrails & Zero-Dep Retrieval/,
+		})
+		.click();
+
+	await expect(page).toHaveURL(
+		'/work/deterministic-guardrails-and-retrieval',
+	);
+	await expect(page.locator('svg[role="img"]')).toBeVisible();
+	await expect(page.locator('pre.twinkleplop').first()).toBeVisible();
+});
+
+test('session replay displays failure diagnosis, diff repair, and verified commits', async ({
+	page,
+}) => {
+	await page.goto('/replay');
+	await expect(
+		page.getByRole('heading', {
+			name: /Migrating this CV to TypeScript 7/,
+		}),
+	).toBeVisible();
+
+	await page.getByRole('button', { name: /Verify/ }).click();
+	await expect(page.getByText('DD is not defined')).toBeVisible();
+
+	await page.getByRole('button', { name: 'Next' }).click();
+	await expect(
+		page.getByText('import { DD, RoleDetails }'),
+	).toBeVisible();
+
+	await page.getByRole('button', { name: 'Next' }).click();
+	await expect(page.getByText('a49cdba').first()).toBeVisible();
+});
+
+test('WebMCP registers read-only tools via document.modelContext when available', async ({
+	page,
+}) => {
+	await page.addInitScript(() => {
+		const tools: Array<{
+			name: string;
+			execute: (args: Record<string, unknown>) => Promise<{
+				content: Array<{ type: string; text: string }>;
+			}>;
+		}> = [];
+		(
+			window as unknown as {
+				__registered_webmcp_tools: typeof tools;
+			}
+		).__registered_webmcp_tools = tools;
+		Object.defineProperty(document, 'modelContext', {
+			configurable: true,
+			value: {
+				registerTool(tool: (typeof tools)[number]) {
+					tools.push(tool);
+				},
+				unregisterTool(name: string) {
+					const idx = tools.findIndex((t) => t.name === name);
+					if (idx >= 0) tools.splice(idx, 1);
+				},
+			},
+		});
+	});
+
+	await page.goto('/agent');
+	await expect(
+		page.getByText('Registered via document.modelContext'),
+	).toBeVisible();
+
+	const tool_names = await page.evaluate(() => {
+		const tools = (
+			window as unknown as {
+				__registered_webmcp_tools: Array<{ name: string }>;
+			}
+		).__registered_webmcp_tools;
+		return tools.map((t) => t.name);
+	});
+
+	expect(tool_names).toEqual([
+		'search_cv',
+		'get_experience',
+		'get_projects',
+		'get_case_study',
+		'get_testimonials',
+		'navigate_cv',
+	]);
+
+	const search_result = await page.evaluate(async () => {
+		const tools = (
+			window as unknown as {
+				__registered_webmcp_tools: Array<{
+					name: string;
+					execute: (
+						args: Record<string, unknown>,
+					) => Promise<{ content: Array<{ text: string }> }>;
+				}>;
+			}
+		).__registered_webmcp_tools;
+		const search = tools.find((t) => t.name === 'search_cv');
+		const res = await search?.execute({ query: 'SQLite FTS5' });
+		return JSON.parse(res?.content[0]?.text ?? '{}');
+	});
+
+	expect(search_result.count).toBeGreaterThan(0);
+	expect(search_result.hits[0].url).toBe('https://wiki0.app');
+	expect(
+		search_result.hits.some((hit: { url: string }) =>
+			hit.url.includes('https://mecv.xyz/'),
+		),
+	).toBe(true);
+});
+
+test('theme selector switches theme and dark class for syntax highlighting', async ({
+	page,
+}) => {
+	await page.goto('/');
+	await page.locator('[data-choose-theme]').click();
+	await page.getByRole('option', { name: 'Dracula' }).click();
+
+	await expect(page.locator('html')).toHaveAttribute(
+		'data-theme',
+		'dracula',
+	);
+	await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+});
