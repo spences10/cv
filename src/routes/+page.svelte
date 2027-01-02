@@ -7,7 +7,6 @@
 		RoleDetails,
 		Testimonial,
 	} from '#lib/components/index.js';
-	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Separator } from '#lib/components/ui/separator/index.js';
 	import { site_description, site_url } from '#lib/config.js';
 	import {
@@ -109,21 +108,6 @@
 				startDate={role.start_date}
 				endDate={role.end_date ?? ''}
 			/>
-
-			{#if role.metrics.length}
-				<div
-					class="mb-3.5 flex flex-wrap gap-1.5 print:mb-1.5 print:gap-1"
-				>
-					{#each role.metrics as metric (metric)}
-						<Badge
-							variant="muted"
-							class="font-mono text-[11px] print:rounded print:border-black/25 print:bg-transparent print:px-1.5 print:py-0 print:text-[7.5pt] print:text-black"
-						>
-							{metric}
-						</Badge>
-					{/each}
-				</div>
-			{/if}
 
 			<div class="all-prose">
 				{#each role.summary as paragraph}
