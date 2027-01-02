@@ -142,28 +142,37 @@ test('WebMCP registers read-only tools via document.modelContext when available'
 			window as unknown as {
 				__registered_webmcp_tools: Array<{
 					name: string;
-					execute: (
-						args: Record<string, unknown>,
-					) => Promise<{ content: Array<{ text: string }> }>;
+					execute: (args: Record<string, unknown>) => Promise<{
+						count: number;
+						hits: Array<{ url: string }>;
+					}>;
 				}>;
 			}
 		).__registered_webmcp_tools;
 		const search = tools.find((t) => t.name === 'search_cv');
-		const res = await search?.execute({ query: 'SQLite FTS5' });
-		return JSON.parse(res?.content[0]?.text ?? '{}');
+		return await search?.execute({ query: 'SQLite FTS5' });
 	});
 
-	expect(search_result.count).toBeGreaterThan(0);
+	expect(search_result?.count).toBeGreaterThan(0);
 	expect(
-		search_result.hits.some(
+		search_result?.hits.some(
 			(hit: { url: string }) => hit.url === 'https://wiki0.app',
 		),
 	).toBe(true);
 	expect(
-		search_result.hits.some((hit: { url: string }) =>
+		search_result?.hits.some((hit: { url: string }) =>
 			hit.url.includes('https://mecv.xyz/'),
 		),
 	).toBe(true);
+
+	// Sliding tab indicator tracks active trigger on click
+	const indicator = page.locator('[data-slot="tabs-indicator"]');
+	await expect(indicator).toBeVisible();
+	const before_style = await indicator.getAttribute('style');
+	await page.getByRole('tab', { name: /Registration Code/ }).click();
+	await expect
+		.poll(() => indicator.getAttribute('style'))
+		.not.toBe(before_style);
 });
 
 test('theme selector switches theme and dark class for syntax highlighting', async ({

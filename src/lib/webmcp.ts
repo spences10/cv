@@ -12,12 +12,9 @@ import {
 } from '#lib/data/cv.js';
 import { search_cv } from '#lib/data/search.js';
 
-export interface WebMcpToolResult {
-	content: Array<{ type: 'text'; text: string }>;
-}
-
 export interface WebMcpToolDefinition {
 	name: string;
+	title?: string;
 	description: string;
 	inputSchema: Record<string, unknown>;
 	annotations?: {
@@ -25,12 +22,25 @@ export interface WebMcpToolDefinition {
 	};
 	execute: (
 		input: Record<string, unknown>,
-	) => Promise<WebMcpToolResult>;
+		context?: { signal?: AbortSignal },
+	) => Promise<unknown>;
 }
 
 interface ModelContextSurface {
-	registerTool?: (tool: WebMcpToolDefinition) => void;
+	registerTool?: (
+		tool: WebMcpToolDefinition,
+		options?: { signal?: AbortSignal },
+	) => unknown;
 	unregisterTool?: (name: string) => void;
+	provideContext?: (options: {
+		tools: WebMcpToolDefinition[];
+	}) => unknown;
+	clearContext?: () => void;
+	getTools?: () => Promise<Array<{ name: string }>>;
+	executeTool?: (
+		tool: { name: string },
+		input: Record<string, unknown>,
+	) => Promise<unknown>;
 }
 
 export type WebMcpSurfaceStatus =
@@ -46,7 +56,11 @@ function get_model_context(): {
 		const doc_ctx = (
 			document as Document & { modelContext?: ModelContextSurface }
 		).modelContext;
-		if (doc_ctx && typeof doc_ctx.registerTool === 'function') {
+		if (
+			doc_ctx &&
+			(typeof doc_ctx.registerTool === 'function' ||
+				typeof doc_ctx.provideContext === 'function')
+		) {
 			return { surface: doc_ctx, source: 'document.modelContext' };
 		}
 	}
@@ -55,7 +69,11 @@ function get_model_context(): {
 		const nav_ctx = (
 			navigator as Navigator & { modelContext?: ModelContextSurface }
 		).modelContext;
-		if (nav_ctx && typeof nav_ctx.registerTool === 'function') {
+		if (
+			nav_ctx &&
+			(typeof nav_ctx.registerTool === 'function' ||
+				typeof nav_ctx.provideContext === 'function')
+		) {
 			return { surface: nav_ctx, source: 'navigator.modelContext' };
 		}
 	}
@@ -67,13 +85,10 @@ export function detect_webmcp_surface(): WebMcpSurfaceStatus {
 	return get_model_context().source;
 }
 
-const json_result = (data: unknown): WebMcpToolResult => ({
-	content: [{ type: 'text', text: JSON.stringify(data, null, 2) }],
-});
-
 export const webmcp_tools: WebMcpToolDefinition[] = [
 	{
 		name: 'search_cv',
+		title: 'Search Scott Spence’s CV',
 		description:
 			'BM25 search across Scott Spence’s roles, projects, engineering deep dives, skills, and testimonials. Returns ranked hits with cited URLs.',
 		annotations: { readOnlyHint: true },
@@ -100,21 +115,22 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 					? Math.min(Math.max(Math.round(input.limit), 1), 12)
 					: 6;
 			if (!query) {
-				return json_result({
+				return {
 					error: 'Provide a non-empty query string.',
 					hits: [],
-				});
+				};
 			}
 			const hits = search_cv(query, limit);
-			return json_result({
+			return {
 				query,
 				count: hits.length,
 				hits,
-			});
+			};
 		},
 	},
 	{
 		name: 'get_experience',
+		title: 'Get Employment History',
 		description:
 			'Retrieve Scott Spence’s structured employment history, outcomes, and skill groups. Optionally filter by company or role id.',
 		annotations: { readOnlyHint: true },
@@ -124,7 +140,7 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 				role_id: {
 					type: 'string',
 					description:
-						'Optional role identifier: "consulting", "cloud-lobsters", or "xtendops".',
+						'Optional role identifier: "cloud-lobsters", "xtendops", or "consulting".',
 				},
 			},
 		},
@@ -140,7 +156,7 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 							r.company.toLowerCase().includes(role_id),
 					)
 				: roles;
-			return json_result({
+			return {
 				profile: {
 					name: profile.name,
 					label: profile.label,
@@ -148,11 +164,12 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 				},
 				roles: filtered,
 				skill_groups,
-			});
+			};
 		},
 	},
 	{
 		name: 'get_projects',
+		title: 'List Open Source Projects',
 		description:
 			'List Scott Spence’s open-source and AI engineering projects, optionally filtered by category.',
 		annotations: { readOnlyHint: true },
@@ -172,14 +189,15 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 			const filtered = category
 				? projects.filter((p) => p.category === category)
 				: projects;
-			return json_result({
+			return {
 				count: filtered.length,
 				projects: filtered,
-			});
+			};
 		},
 	},
 	{
 		name: 'get_case_study',
+		title: 'Get Engineering Deep Dive',
 		description:
 			'List engineering deep dives or fetch the full architectural write-up and outcomes for a specific slug.',
 		annotations: { readOnlyHint: true },
@@ -197,7 +215,7 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 			const slug =
 				typeof input.slug === 'string' ? input.slug.trim() : '';
 			if (!slug) {
-				return json_result({
+				return {
 					case_studies: case_studies.map((s) => ({
 						slug: s.slug,
 						title: s.title,
@@ -205,20 +223,21 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 						context: s.context,
 						outcomes: s.outcomes,
 					})),
-				});
+				};
 			}
 			const study = get_case_study(slug);
 			if (!study) {
-				return json_result({
+				return {
 					error: `Unknown case study slug "${slug}".`,
 					available: case_studies.map((s) => s.slug),
-				});
+				};
 			}
-			return json_result(study);
+			return study;
 		},
 	},
 	{
 		name: 'get_testimonials',
+		title: 'Read Manager References',
 		description:
 			'Read published references from Scott Spence’s former managers and engineering leaders.',
 		annotations: { readOnlyHint: true },
@@ -226,10 +245,11 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 			type: 'object',
 			properties: {},
 		},
-		execute: async () => json_result({ testimonials }),
+		execute: async () => ({ testimonials }),
 	},
 	{
 		name: 'navigate_cv',
+		title: 'Navigate Active CV Tab',
 		description:
 			'Navigate the user’s active browser tab to a specific CV route or section anchor (e.g. "/work/production-ai-agent-runtime", "/replay", "/#xtendops").',
 		annotations: { readOnlyHint: true },
@@ -248,37 +268,60 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 			const target =
 				typeof input.target === 'string' ? input.target.trim() : '';
 			if (!target.startsWith('/') || target.startsWith('//')) {
-				return json_result({
+				return {
 					error: 'Target must be an internal path starting with "/".',
-				});
+				};
 			}
 			if (typeof window !== 'undefined') {
 				await goto(target);
 			}
-			return json_result({ navigated_to: target });
+			return { navigated_to: target };
 		},
 	},
 ];
 
 export function register_webmcp_tools(): () => void {
 	const { surface } = get_model_context();
-	if (!surface?.registerTool) return () => {};
+	if (!surface) return () => {};
 
+	const controller = new AbortController();
 	const registered: string[] = [];
-	for (const tool of webmcp_tools) {
+
+	if (typeof surface.registerTool === 'function') {
+		for (const tool of webmcp_tools) {
+			try {
+				surface.registerTool(tool, { signal: controller.signal });
+				registered.push(tool.name);
+			} catch {
+				try {
+					surface.registerTool(tool);
+					registered.push(tool.name);
+				} catch {
+					// Ignore duplicate or unsupported registrations gracefully.
+				}
+			}
+		}
+	} else if (typeof surface.provideContext === 'function') {
 		try {
-			surface.registerTool(tool);
-			registered.push(tool.name);
+			surface.provideContext({ tools: webmcp_tools });
 		} catch {
-			// Ignore duplicate or unsupported tool registrations gracefully.
+			// Ignore unsupported provideContext errors.
 		}
 	}
 
 	return () => {
-		if (!surface.unregisterTool) return;
-		for (const name of registered) {
+		controller.abort();
+		if (typeof surface.unregisterTool === 'function') {
+			for (const name of registered) {
+				try {
+					surface.unregisterTool(name);
+				} catch {
+					// Ignore cleanup errors.
+				}
+			}
+		} else if (typeof surface.clearContext === 'function') {
 			try {
-				surface.unregisterTool(name);
+				surface.clearContext();
 			} catch {
 				// Ignore cleanup errors.
 			}
@@ -289,10 +332,54 @@ export function register_webmcp_tools(): () => void {
 export async function invoke_webmcp_tool(
 	name: string,
 	input: Record<string, unknown>,
-): Promise<WebMcpToolResult> {
+): Promise<{ text: string; via: 'browser-runtime' | 'local' }> {
+	const { surface } = get_model_context();
+
+	// When real Chromium WebMCP exposes getTools/executeTool, invoke through it directly.
+	if (
+		surface &&
+		typeof surface.getTools === 'function' &&
+		typeof surface.executeTool === 'function'
+	) {
+		try {
+			const browser_tools = await surface.getTools();
+			const match = browser_tools.find((t) => t.name === name);
+			if (match) {
+				const raw = await surface.executeTool(match, input);
+				const text =
+					typeof raw === 'string'
+						? format_json_if_valid(raw)
+						: JSON.stringify(raw, null, 2);
+				return { text, via: 'browser-runtime' };
+			}
+		} catch {
+			// Fall back to direct execution below.
+		}
+	}
+
 	const tool = webmcp_tools.find((t) => t.name === name);
 	if (!tool) {
-		return json_result({ error: `Unknown tool "${name}".` });
+		return {
+			text: JSON.stringify(
+				{ error: `Unknown tool "${name}".` },
+				null,
+				2,
+			),
+			via: 'local',
+		};
 	}
-	return tool.execute(input);
+
+	const data = await tool.execute(input);
+	return {
+		text: JSON.stringify(data, null, 2),
+		via: 'local',
+	};
+}
+
+function format_json_if_valid(value: string) {
+	try {
+		return JSON.stringify(JSON.parse(value), null, 2);
+	} catch {
+		return value;
+	}
 }

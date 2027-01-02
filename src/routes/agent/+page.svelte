@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import Check from '@lucide/svelte/icons/check';
 	import Copy from '@lucide/svelte/icons/copy';
@@ -44,6 +44,9 @@
 	let project_category = $state('');
 	let study_slug = $state('');
 	let output_json = $state('');
+	let last_execution_via = $state<'browser-runtime' | 'local' | null>(
+		null,
+	);
 	let copied_id = $state<string | null>(null);
 
 	const active_tool = $derived(
@@ -53,7 +56,7 @@
 
 	onMount(() => {
 		surface_status = detect_webmcp_surface();
-		void run_tool();
+		void tick().then(() => run_tool());
 	});
 
 	async function run_tool() {
@@ -70,7 +73,8 @@
 			args = { target: '/#xtendops' };
 		}
 		const res = await invoke_webmcp_tool(selected_tool, args);
-		output_json = res.content[0]?.text ?? '';
+		output_json = res.text;
+		last_execution_via = res.via;
 	}
 
 	async function copy_text(id: string, value: string) {
@@ -114,19 +118,25 @@
 
 	const registration_snippet = `// Registered progressively in +layout.svelte
 const ctx = document.modelContext ?? navigator.modelContext;
+const controller = new AbortController();
 
-ctx?.registerTool({
-	name: 'search_cv',
-	description: 'BM25 search across Scott Spence’s CV with cited URLs.',
-	inputSchema: {
-		type: 'object',
-		properties: { query: { type: 'string' } },
-		required: ['query'],
+ctx?.registerTool(
+	{
+		name: 'search_cv',
+		title: 'Search Scott Spence’s CV',
+		description: 'BM25 search across Scott Spence’s CV with cited URLs.',
+		inputSchema: {
+			type: 'object',
+			properties: { query: { type: 'string' } },
+			required: ['query'],
+		},
+		execute: async ({ query }) => ({
+			query,
+			hits: search_cv(query),
+		}),
 	},
-	execute: async ({ query }) => ({
-		content: [{ type: 'text', text: JSON.stringify(search_cv(query)) }],
-	}),
-});`;
+	{ signal: controller.signal },
+);`;
 </script>
 
 <Head {seo_config} />
@@ -330,11 +340,21 @@ ctx?.registerTool({
 					</form>
 
 					<div class="space-y-2">
-						<p
-							class="font-mono text-xs font-medium text-muted-foreground uppercase"
-						>
-							Tool Response
-						</p>
+						<div class="flex items-center justify-between gap-2">
+							<p
+								class="font-mono text-xs font-medium text-muted-foreground uppercase"
+							>
+								Tool Response
+							</p>
+							{#if last_execution_via === 'browser-runtime'}
+								<Badge
+									variant="default"
+									class="font-mono text-[10px]"
+								>
+									via browser executeTool()
+								</Badge>
+							{/if}
+						</div>
 						<CodeView code={output_json || '{}'} language="json" />
 					</div>
 				</Card>

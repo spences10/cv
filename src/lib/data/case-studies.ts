@@ -415,24 +415,25 @@ Across these tools, two technical bets keep paying off:
 
 \`\`\`typescript
 // Progressive WebMCP registration on this CV site
-const ctx =
-	(document as Document & { modelContext?: ModelContext })
-		.modelContext ??
-	(navigator as Navigator & { modelContext?: ModelContext })
-		.modelContext;
+const ctx = document.modelContext ?? navigator.modelContext;
+const controller = new AbortController();
 
-ctx?.registerTool({
-	name: 'search_cv',
-	description: 'Search Scott Spence’s CV with cited sources.',
-	inputSchema: {
-		type: 'object',
-		properties: { query: { type: 'string' } },
-		required: ['query'],
+ctx?.registerTool(
+	{
+		name: 'search_cv',
+		description: 'Search Scott Spence’s CV with cited sources.',
+		inputSchema: {
+			type: 'object',
+			properties: { query: { type: 'string' } },
+			required: ['query'],
+		},
+		execute: async ({ query }) => ({
+			query,
+			hits: search_cv(query),
+		}),
 	},
-	execute: async ({ query }) => ({
-		content: [{ type: 'text', text: JSON.stringify(search_cv(query)) }],
-	}),
-});
+	{ signal: controller.signal },
+);
 \`\`\``,
 	},
 ];
