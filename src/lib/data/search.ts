@@ -395,8 +395,8 @@ export function render_cv_json() {
 			markdown: `${site_url}/cv.md`,
 			json: `${site_url}/cv.json`,
 			llms: `${site_url}/llms.txt`,
+			open_source_dashboard: `${site_url}/oss`,
 			agent_inspector: `${site_url}/agent`,
-			session_replay: `${site_url}/replay`,
 		},
 	};
 }

@@ -63,26 +63,28 @@ test('engineering deep dives render architecture diagrams and highlighted code',
 	expect(dark_bg).toBe('rgb(1, 22, 39)');
 });
 
-test('session replay displays failure diagnosis, diff repair, and verified commits', async ({
+test('open source dashboard displays live/snapshot stats and filters by category', async ({
 	page,
 }) => {
-	await page.goto('/replay');
+	await page.goto('/oss');
 	await expect(
-		page.getByRole('heading', {
-			name: /Migrating this CV to TypeScript 7/,
-		}),
+		page.getByRole('heading', { name: 'Open Source & AI Tooling' }),
+	).toBeVisible();
+	await expect(page.getByText('Tracked stars')).toBeVisible();
+	await expect(page.getByText('npm / 30 days')).toBeVisible();
+	await expect(
+		page.getByRole('link', { name: 'Svarness', exact: true }),
 	).toBeVisible();
 
-	await page.getByRole('button', { name: /Verify/ }).click();
-	await expect(page.getByText('DD is not defined')).toBeVisible();
-
-	await page.getByRole('button', { name: 'Next' }).click();
+	await page
+		.getByRole('tab', { name: 'Svelte OSS', exact: true })
+		.click();
 	await expect(
-		page.getByText('import { DD, RoleDetails }'),
+		page.getByRole('link', { name: 'Svead', exact: true }),
 	).toBeVisible();
-
-	await page.getByRole('button', { name: 'Next' }).click();
-	await expect(page.getByText('a49cdba').first()).toBeVisible();
+	await expect(
+		page.getByRole('link', { name: 'Svarness', exact: true }),
+	).toHaveCount(0);
 });
 
 test('WebMCP registers read-only tools via document.modelContext when available', async ({

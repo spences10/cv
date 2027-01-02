@@ -5,7 +5,7 @@ const sitemap_paths = [
 	`/`,
 	`/work`,
 	...case_studies.map((study) => `/work/${study.slug}`),
-	`/replay`,
+	`/oss`,
 	`/agent`,
 	`/early-webdev-exp`,
 	`/non-webdev-exp`,

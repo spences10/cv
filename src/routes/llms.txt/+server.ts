@@ -28,9 +28,9 @@ export const GET = () => {
 
 ${studies}
 
-## Engineering Replay
+## Live Open Source Telemetry
 
-- [TypeScript 7 Migration Replay](${site_url}/replay): sanitised session replay from spences10/cv showing recall, strict checks, Playwright failure diagnosis, and four atomic commits
+- [Open Source & AI Tooling](${site_url}/oss): live GitHub stars, forks, recent commits, and 30-day npm download stats across Svarness, MCP tools, wiki0, omnirecall, and SvelteKit packages
 
 ## Browser Agents (WebMCP)
 

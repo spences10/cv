@@ -43,7 +43,7 @@
 	const nav_items = [
 		{ href: '/', label: 'CV' },
 		{ href: '/work', label: 'Deep Dives' },
-		{ href: '/replay', label: 'Replay' },
+		{ href: '/oss', label: 'Open Source' },
 		{ href: '/agent', label: 'WebMCP' },
 	];
 

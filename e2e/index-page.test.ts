@@ -137,7 +137,7 @@ test('sitemap contains only canonical indexable pages', async ({
 		expect(body).toContain(`<loc>${route_case.canonical}</loc>`);
 	}
 	expect(body).toContain(`<loc>https://mecv.xyz/work</loc>`);
-	expect(body).toContain(`<loc>https://mecv.xyz/replay</loc>`);
+	expect(body).toContain(`<loc>https://mecv.xyz/oss</loc>`);
 	expect(body).toContain(`<loc>https://mecv.xyz/agent</loc>`);
 	expect(body).not.toContain('<lastmod>');
 	expect(body).not.toContain('/api/');

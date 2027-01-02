@@ -298,6 +298,6 @@
 <div
 	class="mt-3 hidden border-t border-black/20 pt-2 text-center font-mono text-[7.5pt] text-[#374151] print:block"
 >
-	Interactive CV, architecture deep dives, session replay &amp; WebMCP
-	tools: {site_url}
+	Interactive CV, architecture deep dives, open-source telemetry &amp;
+	WebMCP tools: {site_url}
 </div>

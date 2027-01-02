@@ -251,7 +251,7 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 		name: 'navigate_cv',
 		title: 'Navigate Active CV Tab',
 		description:
-			'Navigate the user’s active browser tab to a specific CV route or section anchor (e.g. "/work/production-ai-agent-runtime", "/replay", "/#xtendops").',
+			'Navigate the user’s active browser tab to a specific CV route or section anchor (e.g. "/work/production-ai-agent-runtime", "/oss", "/#xtendops").',
 		annotations: { readOnlyHint: true },
 		inputSchema: {
 			type: 'object',
@@ -259,7 +259,7 @@ export const webmcp_tools: WebMcpToolDefinition[] = [
 				target: {
 					type: 'string',
 					description:
-						'Internal path or anchor starting with "/" (e.g. "/", "/work", "/replay", "/agent", "/#cloud-lobsters").',
+						'Internal path or anchor starting with "/" (e.g. "/", "/work", "/oss", "/agent", "/#cloud-lobsters").',
 				},
 			},
 			required: ['target'],
